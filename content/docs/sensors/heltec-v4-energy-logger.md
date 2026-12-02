@@ -17,7 +17,7 @@ Each measurement value can be sourced individually from analog or Modbus via a W
 </div>
 <div class="page-intro__media" markdown>
 
-![Heltec V4 LoRaWAN Energy Logger](heltec_universal_logger_01.jpg){ loading="lazy" }
+![Heltec V4 LoRaWAN Energy Logger](heltec_universal_logger_01.png){ loading="lazy" }
 
 </div>
 </div>
