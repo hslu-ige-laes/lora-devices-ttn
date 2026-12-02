@@ -1288,3 +1288,17 @@ body {
     padding: 1.2rem;
   }
 }
+
+/* Disclaimer folded into the "about" block */
+.md-typeset .about-hslu {
+  align-items: start;
+}
+
+.md-typeset .about-hslu details {
+  margin: 1rem 0 0;
+  font-size: 0.68rem;
+}
+
+.md-typeset .about-hslu details li {
+  margin-bottom: 0.2rem;
+}

@@ -75,7 +75,15 @@ hide:
 
 This catalog is maintained by the [Institute of Building Technology and Energy IGE](https://www.hslu.ch/ige){ target="_blank" rel="noopener" } at the Lucerne University of Applied Sciences and Arts. We use these devices to monitor existing buildings – in research projects and in commissioned measurement campaigns – and document what worked for us.
 
-We connect the devices via [The Things Network](docs/ttn.md), a free community LoRaWAN network. This site is **independent** and not affiliated with or endorsed by The Things Network, The Things Industries or any manufacturer.
+We connect the devices via [The Things Network](docs/ttn.md), a free community LoRaWAN network. This site is **independent** and not affiliated with, endorsed or sponsored by The Things Network, The Things Industries or any manufacturer or supplier.
+
+??? note "Disclaimer"
+
+    - All products were bought through regular channels at the normal price; there are no affiliate links.
+    - Devices were chosen for their low price, quality, design or functionality.
+    - Neither the Lucerne University of Applied Sciences and Arts, the Institute IGE nor any of its employees profit from the purchase of the listed products.
+    - The authors disclaim any liability or responsibility in connection with the published information.
+    - Advice, measurements and individual analyses are offered within research or service projects only – for resource reasons we cannot provide individual support outside of such a relationship.
 
 </div>
 <div class="about-hslu__facts">
@@ -84,14 +92,3 @@ We connect the devices via [The Things Network](docs/ttn.md), a free community L
   <div><strong>Open</strong><span>Specs, decoders and step-by-step guides, free to use</span></div>
 </div>
 </div>
-
-??? info "Disclaimer"
-
-    - This is an independent collection of devices that have already been used or tested by our institute for research projects.
-    - This website is not endorsed or sponsored by any manufacturer or supplier.
-    - All products listed were obtained and paid for through freely available channels at the normal price.
-    - The products were chosen either for their low price, quality, design or their functionalities.
-    - There are no affiliate links implemented on this website.
-    - Neither the Lucerne University of Applied Sciences and Arts, nor the Institute IGE nor any of its employees profit from the purchase of any of the listed products.
-    - The authors disclaim any liability or responsibility in connection with the published information.
-    - As part of research and service projects, our institute is happy to offer support in the form of advice, measurements or individual analyses. Please understand that for resource reasons we cannot offer individual advice or detailed information outside of a project or service relationship.
