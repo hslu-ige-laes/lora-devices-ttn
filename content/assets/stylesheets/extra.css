@@ -1107,3 +1107,26 @@ body {
 .hero__title {
   font-size: clamp(1.75rem, 1.15rem + 2.2vw, 2.75rem);
 }
+
+/* "Let's talk" – underline the text only, arrow marks the external link */
+.hero a.hero__lead-link {
+  border-bottom: 0;
+  white-space: nowrap;
+}
+
+.hero a.hero__lead-link > span:first-child {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+.hero__lead-arrow {
+  display: inline-block;
+  margin-left: 0.15em;
+  font-size: 0.85em;
+  transition: transform 0.15s ease;
+}
+
+.hero a.hero__lead-link:hover .hero__lead-arrow {
+  transform: translate(2px, -2px);
+}
