@@ -24,7 +24,7 @@ The site is built with [Zensical](https://zensical.org/) and published to GitHub
 |---|---|
 | Pages, images, PDFs | `content/` (URLs stay as before, e.g. `content/docs/sensors/x.md` → `/docs/sensors/x/`) |
 | Navigation, theme, extensions | `zensical.toml` |
-| Device catalog (home + Sensors page) | `includes/device-catalog.html` |
+| Device catalog (Sensors page) | `includes/device-catalog.html` (category cards on the home page: `content/index.md`) |
 | Hero of the home page, footer | `overrides/` |
 | Styles / catalog filter | `content/assets/stylesheets/extra.css`, `content/assets/javascripts/catalog.js` |
 

@@ -37,7 +37,15 @@ document$.subscribe(function () {
       });
     });
     input.addEventListener("input", update);
-    update();
+
+    // preselect a category from the URL, e.g. /docs/sensors/?category=energy
+    var wanted = new URLSearchParams(location.search).get("category");
+    var preset = wanted && root.querySelector('.catalog-filter[data-filter="' + wanted + '"]');
+    if (preset) {
+      preset.click();
+    } else {
+      update();
+    }
 
     // sticky bar: sit right below the header, add a shadow once it is stuck
     var bar = root.querySelector("[data-catalog-bar]");

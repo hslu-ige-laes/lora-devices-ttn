@@ -47,7 +47,7 @@ title: Getting started with TTN
 You will be redirected to an application page where you can add and manage devices.
 
 ## Adding Sensor Devices
-Refer to the indiviual [sensor pages](../index.md#devices). There you'll find step by step guides on how to add and configure each device.
+Refer to the indiviual [sensor pages](sensors/index.md). There you'll find step by step guides on how to add and configure each device.
 
 ## Fetching the Data via MQTT
 - MQTT (Message Queuing Telemetry Transport) is a lightweight and efficient messaging protocol commonly used in IoT.
