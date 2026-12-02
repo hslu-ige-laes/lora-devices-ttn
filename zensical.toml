@@ -11,7 +11,6 @@ copyright = "&copy; Lucerne University of Applied Sciences and Arts – <a href=
 
 repo_url = "https://github.com/hslu-ige-laes/lora-devices-ttn"
 repo_name = "hslu-ige-laes/lora-devices-ttn"
-edit_uri = "edit/master/content/"
 
 docs_dir = "content"
 site_dir = "site"
@@ -65,7 +64,6 @@ favicon = "favicon.ico"
 logo = "assets/images/hsluLogo.png"
 font = false
 features = [
-  "content.action.edit",
   "content.code.annotate",
   "content.code.copy",
   "content.code.select",
@@ -87,7 +85,6 @@ features = [
 
 [project.theme.icon]
 repo = "fontawesome/brands/github"
-edit = "lucide/pencil"
 
 # Theme switch: system -> light -> dark
 [[project.theme.palette]]
