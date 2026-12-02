@@ -4,7 +4,7 @@ title: Heltec V4 LoRaWAN Energy Logger
 parent: Sensors
 ---
 
-<img src="https://hslu-ige-laes.github.io/lora-devices-ttn/docs/sensors/heltec_universal_logger_01.png" width="250" align="right">
+<img src="https://hslu-ige-laes.github.io/lora-devices-ttn/docs/sensors/heltec_universal_logger_01.jpg" width="250" align="right">
 
 # Heltec V4 LoRaWAN Energy Logger
 {: .no_toc }
@@ -47,25 +47,6 @@ Each measurement value can be sourced individually from analog or Modbus via a W
 
 ---
 
-## System Architecture
-
-```
-┌─────────────────┐         ┌──────────────────────────────┐
-│ 4-20mA Flow     │  Analog │   Heltec WiFi LoRa 32 V4    │   LoRaWAN
-│ Sensor          │────────▶│   (ESP32-S3 + SX1262 + OLED) │──────────▶ TTN
-└─────────────────┘         │                              │
-┌─────────────────┐         │   - ADS1115 ADC (4-20mA)    │
-│ PT100 Supply    │──SPI───▶│   - 2x MAX31865 (PT100)     │
-└─────────────────┘         │   - Energy Calculation       │
-┌─────────────────┐         │   - OLED Display (4 pages)   │
-│ PT100 Return    │──SPI───▶│   - NVS Persistent Counters  │
-└─────────────────┘         │   - WiFi Config Portal       │
-┌─────────────────┐         │   - RGB LED Status           │
-│ Modbus Device   │  RS485  │                              │
-│ (optional)      │────────▶│                              │
-└─────────────────┘         └──────────────────────────────┘
-```
-
 **Key Features:**
 - Per-value source selection (4-20mA/PT100 or Modbus) via WiFi portal
 - Clamp-on sensor correction for surface-mounted PT100
@@ -78,31 +59,8 @@ Each measurement value can be sourced individually from analog or Modbus via a W
 
 ---
 
-## Documents
-
-- <a href="https://gitlab.com/hslu-ige-laes/heltec-v4-lorawan-universal-logger" target="_blank">Source Code (GitLab)</a>
-
----
-
 ## Ordering Info
-
-### Complete Kit
-
-| Component | Description | Qty | Price (approx.) |
-|-----------|-------------|-----|-----------------|
-| Heltec WiFi LoRa 32 V4 | ESP32-S3 + SX1262 LoRa + OLED (incl. external antenna) | 1 | CHF 23.40 |
-| MAX31865 Breakout | PT100 RTD-to-Digital, 4-Wire, VIN = 3.3V | 2 | CHF 5.40 |
-| TTL-RS485 Auto | Modbus RTU (optional), VCC = 5V, Auto DE/RE | 1 | CHF 1.80 |
-| GY-ADS1115 ADC | 16-Bit I2C ADC (Addr 0x48), VDD = 3.3V | 1 | CHF 0.85 |
-| DD2712SA Step-Down | Buck Converter, 4.5-27V Input, 5V Output | 1 | CHF 1.10 |
-| 150 Ohm Resistor 0.1% | 4-20mA shunt (0.60-3.00V) | 1 | - |
-| PT100 4-Wire Sensors | Class A, surface mount (pipe clamp) | 2 | CHF 36.00 |
-| PCB (PCBWay) | Custom PCB v0.1 | 1 | CHF 9.00 |
-| Enclosure IP66 | 115x90x55mm | 1 | CHF 10.90 |
-| Connectors, Cables | Screw terminals, cable glands, standoffs | - | CHF 17.10 |
-| **TOTAL** | | | **~CHF 106.-** |
-
-*Prices as of February 2026, partially without shipping. Flow sensor not included.*
+For internal use only, not for sell.
 
 ---
 
