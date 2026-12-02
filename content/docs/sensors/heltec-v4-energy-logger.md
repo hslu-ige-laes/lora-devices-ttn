@@ -55,7 +55,7 @@ Each measurement value can be sourced individually from analog or Modbus via a W
 - FreeRTOS dual-core (UI on Core 0, main logic on Core 1)
 
 ## Ordering Info
-For internal use only, not for sell.
+For internal use only, not for sale.
 
 ## TTN Configuration
 
