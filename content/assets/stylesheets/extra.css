@@ -1302,3 +1302,22 @@ body {
 .md-typeset .about-hslu details li {
   margin-bottom: 0.2rem;
 }
+
+/* Category thumbnails: hard height limit (percent heights in auto grid rows differ per browser) */
+.md-typeset .category-card__thumbs {
+  box-sizing: border-box;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.md-typeset .category-card__thumbs img {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0;
+  background: transparent;
+}
