@@ -1092,3 +1092,18 @@ body {
 .hero__visual svg {
   max-width: 26rem;
 }
+
+.hero a.hero__lead-link {
+  font-weight: 600;
+  color: var(--md-primary-fg-color);
+  border-bottom: 1px solid currentColor;
+}
+
+.hero a.hero__lead-link:hover {
+  color: var(--md-accent-fg-color);
+}
+
+/* Hero title a bit smaller */
+.hero__title {
+  font-size: clamp(1.75rem, 1.15rem + 2.2vw, 2.75rem);
+}
