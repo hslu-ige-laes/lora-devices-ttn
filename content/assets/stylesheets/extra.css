@@ -1321,3 +1321,12 @@ body {
   border-radius: 0;
   background: transparent;
 }
+
+.md-typeset .about-hslu__facts span {
+  line-height: 1.55;
+}
+
+.md-typeset .about-hslu__facts a {
+  font-weight: 600;
+  white-space: nowrap;
+}
