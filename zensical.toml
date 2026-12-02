@@ -1,0 +1,152 @@
+# Zensical configuration – https://zensical.org/docs/setup/basics/
+# Local preview:  pip install -r requirements.txt && zensical serve
+#                 -> http://localhost:8000/lora-devices-ttn/
+
+[project]
+site_name = "LoRa Devices for TTN"
+site_description = "LoRaWAN devices and how to integrate them into The Things Network (TTN)"
+site_author = "HSLU – Institute of Building Technology and Energy"
+site_url = "https://hslu-ige-laes.github.io/lora-devices-ttn/"
+copyright = "&copy; Lucerne University of Applied Sciences and Arts – <a href=\"https://www.hslu.ch/laes\" target=\"_blank\" rel=\"noopener\">Institute of Building Technology and Energy</a>"
+
+repo_url = "https://github.com/hslu-ige-laes/lora-devices-ttn"
+repo_name = "hslu-ige-laes/lora-devices-ttn"
+edit_uri = "edit/master/content/"
+
+docs_dir = "content"
+site_dir = "site"
+
+# New sensor page? Add it here (alphabetical) and as a card in includes/device-catalog.html
+nav = [
+  { "Home" = "index.md" },
+  { "The Things Network" = "docs/ttn.md" },
+  { "Getting started" = "docs/getting_started.md" },
+  { "Sensors" = [
+    "docs/sensors/index.md",
+    "docs/sensors/adeunis-analog.md",
+    "docs/sensors/alphaomega-klax2.md",
+    "docs/sensors/avelon-wisely-allsense.md",
+    "docs/sensors/avelon-wisely-carbonsense.md",
+    "docs/sensors/avelon-wisely-standard.md",
+    "docs/sensors/decentlab-dl-atm22.md",
+    "docs/sensors/dragino-cs01-lb.md",
+    "docs/sensors/dragino-lds02.md",
+    "docs/sensors/dragino-lht65n-e3.md",
+    "docs/sensors/dragino-lht65n-e5.md",
+    "docs/sensors/dragino-lsn50v2-d20.md",
+    "docs/sensors/dragino-lsn50v2-d23.md",
+    "docs/sensors/dragino-ltc2-ft.md",
+    "docs/sensors/dragino-ltc2-lb.md",
+    "docs/sensors/dragino-rs485-ln.md",
+    "docs/sensors/elsys-eiaqd10.md",
+    "docs/sensors/elsys-ers-co2-lite.md",
+    "docs/sensors/emu-professional-II.md",
+    "docs/sensors/heltec-v4-energy-logger.md",
+    "docs/sensors/milesight-ws523.md",
+    "docs/sensors/netvox-R718N37.md",
+    "docs/sensors/oxon-buttonboard.md",
+    "docs/sensors/pflow-e3r.md",
+    "docs/sensors/plenom-kuando-busylight.md",
+    "docs/sensors/seeedstudio-sensecap-s2100.md",
+    "docs/sensors/seeedstudio-sensecap-s2102.md",
+    "docs/sensors/seeedstudio-sensecap-s2103.md",
+    "docs/sensors/watteco-flash-o.md",
+  ] },
+  { "Field Testing" = "docs/field_tester.md" },
+]
+
+extra_css = ["assets/stylesheets/extra.css"]
+extra_javascript = ["assets/javascripts/catalog.js", "assets/javascripts/hero.js"]
+
+[project.theme]
+custom_dir = "overrides"
+language = "en"
+favicon = "favicon.ico"
+logo = "assets/images/hsluLogo.png"
+font = false
+features = [
+  "content.action.edit",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.instant.progress",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+edit = "lucide/pencil"
+
+# Theme switch: system -> light -> dark
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/hslu-ige-laes"
+name = "hslu-ige-laes on GitHub"
+
+[[project.extra.social]]
+icon = "lucide/building-2"
+link = "https://www.hslu.ch/laes"
+name = "HSLU – Institute of Building Technology and Energy"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.caret = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols.fractions = false
+pymdownx.snippets.base_path = ["includes"]
+pymdownx.snippets.check_paths = true
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}

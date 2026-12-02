@@ -1,2 +1,8 @@
 # Visual Studio 2015/2017 cache/options directory
 .vs/
+
+# Zensical
+site/
+.cache/
+.venv/
+__pycache__/

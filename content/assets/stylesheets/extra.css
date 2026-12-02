@@ -1,0 +1,1094 @@
+/* ==========================================================================
+   LoRa Devices for TTN – theme customisation for Zensical
+   ========================================================================== */
+
+/* ---- Colors ------------------------------------------------------------- */
+
+:root {
+  --hero-c1: #06b6d4;  /* cyan   */
+  --hero-c2: #2563eb;  /* blue   */
+  --hero-c3: #7c3aed;  /* violet */
+  --card-radius: 14px;
+  --card-shadow: 0 1px 2px rgb(15 23 42 / 4%), 0 10px 30px -14px rgb(15 23 42 / 22%);
+  --card-shadow-hover: 0 2px 4px rgb(15 23 42 / 6%), 0 22px 44px -18px rgb(37 99 235 / 38%);
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: #2563eb;
+  --md-primary-fg-color--light: #3b82f6;
+  --md-primary-fg-color--dark: #1d4ed8;
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: rgb(255 255 255 / 70%);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: #0891b2;
+  --md-accent-fg-color--transparent: rgb(8 145 178 / 10%);
+  --md-accent-bg-color: #fff;
+}
+
+[data-md-color-scheme="slate"][data-md-color-primary="custom"] {
+  --md-primary-fg-color: #60a5fa;
+  --md-primary-fg-color--light: #93c5fd;
+  --md-primary-fg-color--dark: #3b82f6;
+  --md-primary-bg-color: #0b1220;
+  --md-typeset-a-color: #7cb4ff;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 30px -14px rgb(0 0 0 / 60%);
+  --card-shadow-hover: 0 2px 4px rgb(0 0 0 / 30%), 0 22px 44px -18px rgb(96 165 250 / 35%);
+}
+
+[data-md-color-scheme="slate"][data-md-color-accent="custom"] {
+  --md-accent-fg-color: #22d3ee;
+  --md-accent-fg-color--transparent: rgb(34 211 238 / 12%);
+}
+
+/* ---- Images: always on a white "paper" card ------------------------------
+   Product photos have white backgrounds. In the light theme they sit on a
+   white card with a subtle border, in the dark theme the card frames them.  */
+
+.md-typeset .page-intro__media img,
+.md-typeset p > img:not(.twemoji):not([src$=".svg"][width="24"]),
+.md-typeset td > img,
+.md-typeset .img-right {
+  box-sizing: border-box;
+  max-width: 100%;
+  height: auto;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .page-intro__media img,
+[data-md-color-scheme="slate"] .md-typeset p > img:not(.twemoji),
+[data-md-color-scheme="slate"] .md-typeset td > img,
+[data-md-color-scheme="slate"] .md-typeset .img-right {
+  border-color: transparent;
+}
+
+/* Intro block on device pages: text left, product photo right, never overlapping */
+.md-typeset .page-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 15rem);
+  gap: 1rem 2rem;
+  align-items: start;
+  margin: 0 0 1.5rem;
+}
+
+.md-typeset .page-intro__text > :first-child { margin-top: 0; }
+.md-typeset .page-intro__text > :last-child { margin-bottom: 0; }
+.md-typeset .page-intro__media p { margin: 0; }
+
+.md-typeset .page-intro__media img {
+  display: block;
+  width: 100%;
+  max-height: 20rem;
+  object-fit: contain;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .page-intro {
+    grid-template-columns: 1fr;
+  }
+  .md-typeset .page-intro__media {
+    order: -1;
+    max-width: 16rem;
+  }
+}
+
+/* Remaining floated images inside the text */
+.md-typeset .img-right {
+  float: right;
+  max-width: 40%;
+  margin: 0 0 1rem 1.5rem;
+}
+
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset hr,
+.md-typeset .md-typeset__scrollwrap,
+.md-typeset .highlight,
+.md-typeset .admonition,
+.md-typeset details {
+  clear: both;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .img-right {
+    float: none;
+    display: block;
+    max-width: 100%;
+    margin: 0 0 1rem;
+  }
+}
+
+/* Small images in tables */
+.md-typeset td > img {
+  padding: 0.25rem;
+  border-radius: 8px;
+  vertical-align: middle;
+}
+
+/* ---- Typography & content polish --------------------------------------- */
+
+.md-typeset h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset h2 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset table:not([class]) {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Home page – hero
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 3.2rem 0 2.6rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  background:
+    radial-gradient(60rem 30rem at 85% 10%, rgb(37 99 235 / 12%), transparent 60%),
+    radial-gradient(40rem 26rem at 5% 90%, rgb(6 182 212 / 12%), transparent 60%),
+    var(--md-default-bg-color);
+}
+
+/* subtle dot grid */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(var(--md-default-fg-color--lightest) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
+}
+
+[data-md-color-scheme="slate"] .hero {
+  background:
+    radial-gradient(60rem 30rem at 85% 10%, rgb(59 130 246 / 22%), transparent 60%),
+    radial-gradient(40rem 26rem at 5% 90%, rgb(34 211 238 / 14%), transparent 60%),
+    var(--md-default-bg-color);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 0 1.2rem;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.2rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--md-default-fg-color--light);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+}
+
+.hero__pulse {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.hero__pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: hero-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.hero__title {
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--md-default-fg-color);
+}
+
+.hero__gradient {
+  background: linear-gradient(100deg, var(--hero-c1), var(--hero-c2) 45%, var(--hero-c3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__lead {
+  max-width: 34rem;
+  margin: 0 0 1.6rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.hero .md-button {
+  margin: 0;
+  padding: 0.6em 1.4em;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.hero .md-button--primary {
+  border: none;
+  background: linear-gradient(100deg, var(--hero-c2), var(--hero-c3));
+  color: #fff;
+  box-shadow: 0 8px 24px -8px rgb(37 99 235 / 60%);
+}
+
+.hero .md-button:hover {
+  transform: translateY(-1px);
+}
+
+.hero .md-button--primary:hover,
+.hero .md-button--primary:focus {
+  color: #fff;
+  box-shadow: 0 12px 30px -8px rgb(124 58 237 / 60%);
+}
+
+.hero__link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+}
+
+.hero__link:hover {
+  color: var(--md-accent-fg-color);
+}
+
+/* ---- Hero network illustration ---- */
+
+.hero__visual svg {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin-left: auto;
+  overflow: visible;
+}
+
+.hero-net__glow-stop { stop-color: var(--hero-c2); }
+.hero-net__stop-1 { stop-color: var(--hero-c1); }
+.hero-net__stop-2 { stop-color: var(--hero-c3); }
+
+.hero-net__rings circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  stroke-width: 1.5;
+  opacity: 0;
+  animation: hero-ripple 4.5s ease-out infinite;
+}
+.hero-net__rings circle:nth-child(2) { animation-delay: 1.5s; }
+.hero-net__rings circle:nth-child(3) { animation-delay: 3s; }
+
+.hero-net__links path {
+  stroke-dasharray: 3 7;
+  opacity: 0.7;
+  animation: hero-flow 1.6s linear infinite;
+}
+
+.hero-net__gw-bg { fill: var(--md-default-bg-color); }
+.hero-net__gw-icon { stroke: var(--hero-c2); }
+[data-md-color-scheme="slate"] .hero-net__gw-icon { stroke: #93c5fd; }
+
+.hero-net__node {
+  animation: hero-float 6s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+
+.hero-net__node rect {
+  fill: var(--md-default-bg-color);
+  stroke: var(--md-default-fg-color--lightest);
+  filter: drop-shadow(0 6px 12px rgb(15 23 42 / 12%));
+}
+
+.hero-net__node .dot {
+  fill: #22c55e;
+}
+
+.hero-net__node text {
+  font-family: var(--md-text-font-family, system-ui), system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--md-default-fg-color);
+}
+
+@keyframes hero-ripple {
+  0%   { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(4.2); opacity: 0; }
+}
+
+@keyframes hero-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes hero-ping {
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-net__links path,
+  .hero-net__node,
+  .hero__pulse::after {
+    animation: none;
+  }
+}
+
+@media screen and (max-width: 59.984375em) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+  .hero__visual {
+    order: -1;
+  }
+  .hero__visual svg {
+    max-width: 20rem;
+    margin: 0 auto;
+  }
+}
+
+/* ==========================================================================
+   Device catalog
+   ========================================================================== */
+
+.md-typeset .catalog {
+  margin: 1rem 0 2rem;
+}
+
+.md-typeset .catalog__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.md-typeset .catalog__search {
+  display: flex;
+  flex: 1 1 16rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  background: var(--md-default-bg-color);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.md-typeset .catalog__search:focus-within {
+  border-color: var(--md-primary-fg-color);
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 15%);
+}
+
+.md-typeset .catalog__search svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.md-typeset .catalog__search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--md-default-fg-color);
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.md-typeset .catalog__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.md-typeset .catalog-filter {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color--light);
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.md-typeset .catalog-filter:hover {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-fg-color);
+}
+
+.md-typeset .catalog-filter.is-active {
+  border-color: transparent;
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+}
+
+.md-typeset .catalog__count {
+  margin: 0 0 0.8rem;
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .catalog__empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 1rem;
+}
+
+.md-typeset a.device-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: var(--card-radius);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.md-typeset a.device-card[hidden] {
+  display: none;
+}
+
+.md-typeset a.device-card:hover,
+.md-typeset a.device-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--md-primary-fg-color);
+  box-shadow: var(--card-shadow-hover);
+  color: var(--md-default-fg-color);
+}
+
+/* product photo always on white */
+.md-typeset .device-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  padding: 1rem;
+  background: #fff;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .device-card__media img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.md-typeset a.device-card:hover .device-card__media img {
+  transform: scale(1.06);
+}
+
+.md-typeset .device-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 1rem 1rem;
+}
+
+.md-typeset .device-card__vendor {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--md-primary-fg-color);
+}
+
+.md-typeset .device-card__name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.md-typeset .device-card__desc {
+  flex: 1;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .device-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+}
+
+.md-typeset .device-chip {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+  font-size: 0.56rem;
+  font-weight: 600;
+}
+
+.md-typeset .device-chip--cat {
+  background: rgb(37 99 235 / 10%);
+  color: var(--md-primary-fg-color);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .device-chip--cat {
+  background: rgb(96 165 250 / 15%);
+}
+
+/* ==========================================================================
+   Layout: wider page, wider navigation (long device names on one line)
+   ========================================================================== */
+
+.md-grid {
+  max-width: 80rem;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary {
+    width: 15rem;
+  }
+}
+
+/* ==========================================================================
+   Fixes
+   ========================================================================== */
+
+/* Cards are links – no underlines inside */
+.md-typeset a.device-card,
+.md-typeset a.device-card *,
+.hero a,
+.hero a * {
+  text-decoration: none;
+}
+
+/* Mobile: no illustration, text first */
+@media screen and (max-width: 44.984375em) {
+  .hero {
+    padding: 2rem 0 1.8rem;
+  }
+  .hero__visual {
+    display: none;
+  }
+}
+
+/* Long device names on one line: the default sidebar has 3.5rem right padding */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-sidebar__inner {
+    padding-right: 0.4rem;
+  }
+}
+
+/* ==========================================================================
+   Font: Inter, self-hosted (no requests to Google Fonts), SIL OFL 1.1
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --md-text-font: "Inter";
+  --md-code-font: "Cascadia Mono";
+}
+
+body {
+  font-feature-settings: "cv11", "ss03";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Logos (TTN, field tester) are smaller than product photos */
+.md-typeset .page-intro--small {
+  grid-template-columns: minmax(0, 1fr) minmax(6rem, 8rem);
+}
+
+/* Secondary hero button */
+.hero .md-button:not(.md-button--primary) {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+
+.hero .md-button:not(.md-button--primary):hover {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-fg-color);
+}
+
+.md-typeset h1 {
+  font-weight: 750;
+}
+
+/* Equal image area on all device cards */
+.md-typeset .device-card__media {
+  aspect-ratio: auto;
+  height: 10.5rem;
+  overflow: hidden;
+}
+
+.md-typeset .device-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   HSLU logo in the header – always visible (also on mobile)
+   ========================================================================== */
+
+.md-header__button.md-logo img {
+  height: 1.45rem;
+  width: auto;
+}
+
+[data-md-color-scheme="slate"] .md-header__button.md-logo img,
+[data-md-color-scheme="slate"] .md-nav__title .md-logo img {
+  filter: invert(1);
+}
+
+/* separator between HSLU logo and site title */
+.md-header__button.md-logo + .md-header__button + .md-header__title,
+.md-header__button.md-logo ~ .md-header__title {
+  margin-left: 0.6rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--md-default-fg-color--lightest);
+}
+
+@media screen and (max-width: 76.234375em) {
+  .md-header__button.md-logo {
+    display: inline-block;
+    margin-left: 0;
+  }
+  /* hamburger first, then logo */
+  .md-header__inner > label[for="__drawer"] {
+    order: -1;
+  }
+  .md-nav__title[for="__drawer"] .md-logo {
+    width: auto;
+  }
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-header__button.md-logo img {
+    height: 1.15rem;
+  }
+  .md-header__button.md-logo ~ .md-header__title {
+    margin-left: 0.3rem;
+    padding-left: 0.6rem;
+  }
+}
+
+/* Mobile header: logo instead of the (truncated) site title */
+@media screen and (max-width: 44.984375em) {
+  .md-header__button.md-logo ~ .md-header__title {
+    visibility: hidden;
+    border-left: 0;
+  }
+}
+
+/* Hero eyebrow is a link to the institute */
+.hero a.hero__eyebrow {
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.hero a.hero__eyebrow:hover,
+.hero a.hero__eyebrow:focus-visible {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-fg-color);
+}
+
+.hero__eyebrow-arrow {
+  margin-left: -0.2rem;
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   Catalog: sticky bar (title, filter, count) + compact tiles
+   ========================================================================== */
+
+/* Home: catalog directly below the hero */
+.md-main__inner:has(.catalog):not(:has(h1)) {
+  margin-top: 0;
+}
+
+.md-content__inner:has(> .catalog):not(:has(h1)) {
+  padding-top: 0.6rem;
+}
+
+.md-typeset .catalog__bar {
+  position: sticky;
+  top: var(--catalog-top, 2.65rem);
+  z-index: 3;
+  margin: 0 -0.8rem 0.8rem;
+  padding: 0.7rem 0.8rem 0.6rem;
+  background: var(--md-default-bg-color);
+  border-bottom: 1px solid transparent;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.md-typeset .catalog__bar.is-stuck {
+  border-bottom-color: var(--md-default-fg-color--lightest);
+  box-shadow: 0 10px 20px -16px rgb(15 23 42 / 35%);
+}
+
+.md-typeset .catalog__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.md-typeset h2.catalog__title {
+  margin: 0;
+  scroll-margin-top: 4rem;
+  font-size: 1.15rem;
+  transition: font-size 0.2s ease;
+}
+
+.md-typeset .catalog__bar.is-stuck h2.catalog__title {
+  font-size: 0.9rem;
+}
+
+.md-typeset .catalog__bar .catalog__toolbar {
+  margin-bottom: 0;
+}
+
+.md-typeset .catalog__bar .catalog__count {
+  margin: 0;
+}
+
+/* compact tiles */
+.md-typeset .catalog__grid {
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.md-typeset .device-card__media {
+  height: 7rem;
+  padding: 0.6rem;
+}
+
+.md-typeset .device-card__body {
+  gap: 0.1rem;
+  padding: 0.55rem 0.7rem 0.7rem;
+}
+
+.md-typeset .device-card__vendor {
+  font-size: 0.52rem;
+}
+
+.md-typeset .device-card__name {
+  font-size: 0.76rem;
+}
+
+.md-typeset .device-card__desc {
+  font-size: 0.6rem;
+  line-height: 1.4;
+}
+
+.md-typeset .device-card__meta {
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+}
+
+.md-typeset .device-chip {
+  padding: 0.05rem 0.4rem;
+  font-size: 0.5rem;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .catalog__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .md-typeset .catalog__filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .md-typeset .catalog-filter {
+    white-space: nowrap;
+  }
+}
+
+/* ---- compact bar: one row on wide screens ---- */
+.md-typeset .catalog__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.md-typeset .catalog__head {
+  margin: 0;
+  gap: 0.6rem;
+}
+
+.md-typeset h2.catalog__title,
+.md-typeset .catalog__bar.is-stuck h2.catalog__title {
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.md-typeset .catalog__bar .catalog__count {
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+
+.md-typeset .catalog__bar .catalog__toolbar {
+  flex: 1 1 30rem;
+  gap: 0.5rem;
+}
+
+.md-typeset .catalog__search {
+  flex: 1 1 11rem;
+  padding: 0.3rem 0.75rem;
+}
+
+.md-typeset .catalog__search svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.md-typeset .catalog__search input {
+  font-size: 0.68rem;
+}
+
+.md-typeset .catalog__filters {
+  gap: 0.3rem;
+}
+
+.md-typeset .catalog-filter {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.62rem;
+}
+
+/* ---- smaller tiles ---- */
+.md-typeset .catalog__grid {
+  grid-template-columns: repeat(auto-fill, minmax(8.25rem, 1fr));
+  gap: 0.65rem;
+}
+
+.md-typeset .device-card__media {
+  height: 5.75rem;
+  padding: 0.5rem;
+}
+
+.md-typeset .device-card__body {
+  padding: 0.5rem 0.6rem 0.6rem;
+}
+
+.md-typeset .device-card__name {
+  font-size: 0.72rem;
+}
+
+.md-typeset .device-card__desc {
+  font-size: 0.58rem;
+}
+
+.md-typeset .device-chip {
+  font-size: 0.48rem;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .catalog__bar {
+    gap: 0.4rem;
+  }
+  .md-typeset .catalog__bar .catalog__toolbar {
+    flex-basis: 100%;
+  }
+  .md-typeset .catalog__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.md-typeset .catalog__search input {
+  min-width: 0;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .catalog__bar .catalog__toolbar {
+    min-width: 0;
+  }
+  .md-typeset .catalog__search {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .md-typeset .catalog__filters {
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Hero: breathing rings + live telemetry (see assets/javascripts/hero.js)
+   ========================================================================== */
+
+/* replaces the former ripple animation; runs also with "reduced motion" (very slow, ambient) */
+.hero-net__rings circle {
+  opacity: 0.45;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-breathe 4.8s ease-in-out infinite;
+}
+.hero-net__rings circle:nth-child(1) { animation-delay: 0s; }
+.hero-net__rings circle:nth-child(2) { animation-delay: 0.6s; opacity: 0.32; }
+.hero-net__rings circle:nth-child(3) { animation-delay: 1.2s; opacity: 0.2; }
+
+.hero-net__glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-glow 4.8s ease-in-out infinite;
+}
+
+@keyframes hero-breathe {
+  0%, 100% { transform: scale(0.94); stroke-opacity: 0.55; stroke-width: 1.2; }
+  50%      { transform: scale(1.06); stroke-opacity: 1;    stroke-width: 2.2; }
+}
+
+@keyframes hero-glow {
+  0%, 100% { transform: scale(0.92); opacity: 0.75; }
+  50%      { transform: scale(1.04); opacity: 1; }
+}
+
+/* value change */
+.hero-net__node text {
+  transition: opacity 0.2s ease;
+}
+.hero-net__node text.is-changing {
+  opacity: 0;
+}
+
+/* sensor transmits: dot flashes */
+.hero-net__node .dot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.hero-net__node.is-tx .dot {
+  animation: hero-tx 0.7s ease-out;
+}
+@keyframes hero-tx {
+  0%   { transform: scale(1);   fill: #22c55e; }
+  35%  { transform: scale(1.9); fill: var(--hero-c1); }
+  100% { transform: scale(1);   fill: #22c55e; }
+}
+
+.hero-net__node.is-tx rect {
+  animation: hero-tx-rect 0.9s ease-out;
+}
+@keyframes hero-tx-rect {
+  0%   { stroke: var(--hero-c1); }
+  100% { stroke: var(--md-default-fg-color--lightest); }
+}
+
+/* packet travelling to the gateway */
+.hero-net__packet {
+  fill: var(--hero-c1);
+  filter: drop-shadow(0 0 4px var(--hero-c1));
+}
+
+/* gateway receives */
+.hero-net__gw.is-rx .hero-net__gw-bg {
+  animation: hero-rx 0.6s ease-out;
+}
+.hero-net__gw-bg {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes hero-rx {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); stroke-width: 4; }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-net__node.is-tx .dot,
+  .hero-net__node.is-tx rect,
+  .hero-net__gw.is-rx .hero-net__gw-bg {
+    animation: none;
+  }
+}
+
+/* Hero: less space above the eyebrow */
+.hero {
+  padding-top: 1.2rem;
+  padding-bottom: 1.6rem;
+}
+
+.hero__inner {
+  align-items: start;
+}
+
+.hero__visual svg {
+  max-width: 26rem;
+}

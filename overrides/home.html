@@ -1,0 +1,82 @@
+{% extends "main.html" %}
+
+{% block tabs %}
+  {{ super() }}
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__inner md-grid">
+      <div class="hero__text">
+        <a class="hero__eyebrow" href="https://www.hslu.ch/laes" target="_blank" rel="noopener"><span class="hero__pulse" aria-hidden="true"></span>HSLU · Institute of Building Technology and Energy<span class="hero__eyebrow-arrow" aria-hidden="true">&nearr;</span></a>
+        <h1 id="hero-title" class="hero__title">LoRaWAN devices,<br><span class="hero__gradient">ready for The Things Network.</span></h1>
+        <p class="hero__lead">
+          Sensors and actuators we use in research projects: specifications, data sheets,
+          ordering information, step-by-step TTN integration and ready-to-use payload decoders.
+        </p>
+        <div class="hero__actions">
+          <a href="#devices" class="md-button md-button--primary">Browse devices</a>
+          <a href="docs/getting_started/" class="md-button">Getting started</a>
+          <a href="docs/ttn/" class="hero__link">What is TTN? &rarr;</a>
+        </div>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <svg viewBox="0 0 420 360" class="hero-net">
+          <defs>
+            <radialGradient id="hero-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" class="hero-net__glow-stop" stop-opacity=".35"/>
+              <stop offset="100%" class="hero-net__glow-stop" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="hero-stroke" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="420" y2="360">
+              <stop offset="0%" class="hero-net__stop-1"/>
+              <stop offset="100%" class="hero-net__stop-2"/>
+            </linearGradient>
+          </defs>
+          <circle cx="210" cy="180" r="170" fill="url(#hero-glow)" class="hero-net__glow"/>
+          <g class="hero-net__rings" fill="none" stroke="url(#hero-stroke)">
+            <circle cx="210" cy="180" r="46"/>
+            <circle cx="210" cy="180" r="82"/>
+            <circle cx="210" cy="180" r="118"/>
+          </g>
+          <g class="hero-net__links" fill="none" stroke="url(#hero-stroke)" stroke-width="1.5">
+            <path d="M80 70 Q150 110 196 166"/>
+            <path d="M345 62 Q285 110 224 166"/>
+            <path d="M355 280 Q290 250 226 196"/>
+            <path d="M70 285 Q140 255 194 196"/>
+            <path d="M210 313 Q224 262 210 207"/>
+          </g>
+          <g class="hero-net__gw" transform="translate(210 180)">
+            <circle r="26" class="hero-net__gw-bg" stroke="url(#hero-stroke)" stroke-width="2"/>
+            <g class="hero-net__gw-icon" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(-12 -12)">
+              <path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/>
+              <circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/>
+              <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/>
+            </g>
+          </g>
+          <g transform="translate(80 70)"><g class="hero-net__node" style="--d:0s">
+            <rect x="-58" y="-17" width="116" height="34" rx="17"/>
+            <circle cx="-40" cy="0" r="5" class="dot"/><text x="-28" y="5">CO₂ 612 ppm</text>
+          </g></g>
+          <g transform="translate(345 62)"><g class="hero-net__node" style="--d:-1.2s">
+            <rect x="-48" y="-17" width="96" height="34" rx="17"/>
+            <circle cx="-30" cy="0" r="5" class="dot"/><text x="-18" y="5">21.4 °C</text>
+          </g></g>
+          <g transform="translate(355 280)"><g class="hero-net__node" style="--d:-2.1s">
+            <rect x="-50" y="-17" width="100" height="34" rx="17"/>
+            <circle cx="-32" cy="0" r="5" class="dot"/><text x="-20" y="5">3.27 kW</text>
+          </g></g>
+          <g transform="translate(70 285)"><g class="hero-net__node" style="--d:-0.6s">
+            <rect x="-58" y="-17" width="116" height="34" rx="17"/>
+            <circle cx="-40" cy="0" r="5" class="dot"/><text x="-28" y="5">Door: closed</text>
+          </g></g>
+          <g transform="translate(210 330)"><g class="hero-net__node" style="--d:-1.7s">
+            <rect x="-48" y="-17" width="96" height="34" rx="17"/>
+            <circle cx="-30" cy="0" r="5" class="dot"/><text x="-18" y="5">48 %rH</text>
+          </g></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{#- Hero carries the h1: render only the page content (no auto title, no edit button) -#}
+{% block content %}
+  {{ page.content }}
+{% endblock %}

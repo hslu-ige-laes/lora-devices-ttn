@@ -15,6 +15,37 @@
 
 <hr>
 
+## Editing the website
+
+The site is built with [Zensical](https://zensical.org/) and published to GitHub Pages by
+`.github/workflows/docs.yml` on every push to `master`.
+
+| What | Where |
+|---|---|
+| Pages, images, PDFs | `content/` (URLs stay as before, e.g. `content/docs/sensors/x.md` → `/docs/sensors/x/`) |
+| Navigation, theme, extensions | `zensical.toml` |
+| Device catalog (home + Sensors page) | `includes/device-catalog.html` |
+| Hero of the home page, footer | `overrides/` |
+| Styles / catalog filter | `content/assets/stylesheets/extra.css`, `content/assets/javascripts/catalog.js` |
+
+**Add a new device**
+
+1. Create `content/docs/sensors/<vendor-model>.md` (copy an existing page; the product photo goes into the `page-intro__media` block).
+2. Add the file to `nav` in `zensical.toml` (alphabetical).
+3. Copy one `<a class="device-card">` block in `includes/device-catalog.html` and adapt link, image, text and `data-category`.
+
+**Local preview**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\zensical serve      # http://localhost:8000/lora-devices-ttn/
+```
+
+Markdown notes: nested lists need **4 spaces** indentation, and a list needs a blank line before it.
+
+<hr>
+
 **Disclaimer**<br>
 - This is an independent collection of devices that have already been used or tested by our institute for research projects.
 - This website is not endorsed or sponsored by any manufacturer or supplier.
