@@ -16,6 +16,8 @@ Universal LoRaWAN logger for flow, temperature and energy measurement.
 Supports both analog sensors (4-20mA, PT100) and Modbus RTU (e.g. TUF-2000M).
 Each measurement value can be sourced individually from analog or Modbus via a WiFi configuration portal.
 
+
+
 ---
 
 ## Table of contents
