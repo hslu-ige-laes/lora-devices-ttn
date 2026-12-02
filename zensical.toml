@@ -7,7 +7,7 @@ site_name = "LoRa Devices for TTN"
 site_description = "LoRaWAN devices and how to integrate them into The Things Network (TTN)"
 site_author = "HSLU – Institute of Building Technology and Energy"
 site_url = "https://hslu-ige-laes.github.io/lora-devices-ttn/"
-copyright = "&copy; Lucerne University of Applied Sciences and Arts – <a href=\"https://www.hslu.ch/laes\" target=\"_blank\" rel=\"noopener\">Institute of Building Technology and Energy</a>"
+copyright = "&copy; Lucerne University of Applied Sciences and Arts – <a href=\"https://www.hslu.ch/ige\" target=\"_blank\" rel=\"noopener\">Institute of Building Technology and Energy IGE</a>, Horw, Switzerland"
 
 repo_url = "https://github.com/hslu-ige-laes/lora-devices-ttn"
 repo_name = "hslu-ige-laes/lora-devices-ttn"
@@ -118,8 +118,8 @@ name = "hslu-ige-laes on GitHub"
 
 [[project.extra.social]]
 icon = "lucide/building-2"
-link = "https://www.hslu.ch/laes"
-name = "HSLU – Institute of Building Technology and Energy"
+link = "https://www.hslu.ch/ige"
+name = "HSLU – Institute of Building Technology and Energy IGE"
 
 [project.markdown_extensions]
 abbr = {}
