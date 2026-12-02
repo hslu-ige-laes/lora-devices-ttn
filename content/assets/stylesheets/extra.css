@@ -1330,3 +1330,8 @@ body {
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* links inside running text of the facts may wrap */
+.md-typeset .about-hslu__facts span a[href*="building-technology-laboratory"] {
+  white-space: normal;
+}

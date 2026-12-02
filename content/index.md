@@ -87,7 +87,7 @@ We connect the devices via [The Things Network](docs/ttn.md), a free community L
 
 </div>
 <div class="about-hslu__facts">
-  <div><strong>Research</strong><span>We use these sensors in our research projects wherever possible. When higher accuracy is needed, our accredited HVAC laboratory measures with reference-grade equipment.</span></div>
+  <div><strong>Research</strong><span>We use these sensors in our research projects wherever possible. When higher accuracy is needed, our <a href="https://www.hslu.ch/en/lucerne-school-of-engineering-architecture/about-us/organization-and-topics/organization/competence-centres-and-research-groups/building-and-construction/building-technology-and-energy/building-technology-laboratory/" target="_blank" rel="noopener">accredited HVAC laboratory&nbsp;&nearr;</a> measures with reference-grade equipment.</span></div>
   <div><strong>Services</strong><span>Sensor rental &ndash; also for students &ndash; plus dashboards, data analysis and state-of-the-art data visualisation, offered as a service. <a href="https://www.hslu.ch/en/lucerne-university-of-applied-sciences-and-arts/about-us/people-finder/profile/?pid=3231" target="_blank" rel="noopener">Get in touch&nbsp;&nearr;</a></span></div>
   <div><strong>Open</strong><span>Specs, decoders and step-by-step guides, free to use</span></div>
 </div>
