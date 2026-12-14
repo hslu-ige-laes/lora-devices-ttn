@@ -58,16 +58,9 @@ The E3R is a LoRaWAN Ultrasonic Heat Flow Meter.
 
 ```javascript
 function decodeUplink(input) {
-    var bytes = input.bytes;
-    var fPort = input.fPort;
-    
-    var decoded = {};
-
-    // Uplink payload decoding
-    decoded.uplink = readUplinkInfo(bytes);
-    
+    // Uplink payload decoding (values directly under data, no nesting)
     return {
-        data: decoded
+        data: readUplinkInfo(input.bytes)
     };
 }
 
