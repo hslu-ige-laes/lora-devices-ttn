@@ -10,7 +10,7 @@ title: Alpha Omega Technology - Klax 2.0
 - Manufacturer: <a href="https://alpha-omega-technology.de/" target="_blank">Alpha Omega Technology</a>
 - Product: <a href="https://alpha-omega-technology.de/klax-der-lorawan-faehige-optokopf" target="_blank">Klax 2.0</a>
 
-The Klax 2.0 is a LoRaWAN indoor SML Opto Head for modern electricity/heat meters
+The Klax 2.0 is a LoRaWAN indoor opto head that reads the optical interface (IEC 62056-21) of modern electricity meters and some heat meters
 
 </div>
 <div class="page-intro__media" markdown>
@@ -23,7 +23,8 @@ The Klax 2.0 is a LoRaWAN indoor SML Opto Head for modern electricity/heat meter
 ## Specifications
 
 - indoor device
-- Price ca. CHF 160.- (22.08.2023)
+- Price ca. EUR 178.- incl. 19% VAT (14.12.2026)
+- Variants: SML (standard) or Modbus firmware, not both at the same time
 - **IR Interface Protocols**
 	- IEC 62056-21 B & C
 	- SML 1.04
@@ -34,21 +35,24 @@ The Klax 2.0 is a LoRaWAN indoor SML Opto Head for modern electricity/heat meter
 - LoRaWAN
     - Version: 1.0.x
     - Device class: A
-- Protection: [IP20](https://en.wikipedia.org/wiki/IP_Code)
+- Protection: [IP20](https://en.wikipedia.org/wiki/IP_Code) according to the manual, IP21 according to the shop and the TTN device repository
 - Operating Temperature: 0 ... +60 °C
 - Size: 96 × 35 × 40 mm
 
 ## Documents/Links
-- [SML manual with payload description (2023-08-22)](alphaomega-klax2_02.pdf)
-- [Payload decoder](https://github.com/Alpha-Omega-Technology/ttn-klax)
+- [SML manual V2.0.0 with payload description (2023-08-22, still current on 2026-12-14)](alphaomega-klax2_02.pdf)
+- [Payload decoder from the manufacturer (GitHub, last update 2021)](https://github.com/Alpha-Omega-Technology/ttn-klax)
+- [TTN device repository entry with codec and example payload](https://www.thethingsnetwork.org/device-repository/devices/alpha-omega-technology/klax/)
 
 ## Ordering Info
 - SML 1.04, Model Klax 2.0
-- [Ordering Link](https://iot.zenner.shop/KLAX-2.0-LoRaWAN-SML-Optokopf-fuer-Stromzaehler-p-173293)
+- [Ordering Link](https://iot-shop.de/en/shop/klax-2-0-4365)
 
-## Compatibility of Electricity Meters
+## Compatibility of Meters
 
-Alpha-Omega Tech has tested the Klax with the following meters (2023-08-22)
+Alpha-Omega Tech has tested the Klax with the following meters. The [list of the manufacturer](https://alpha-omega-technology.de/klax-der-lorawan-faehige-optokopf) is unchanged since 2023-08-22 (checked 2026-12-14).
+
+**Electricity meters**
 
 - Holley DTZ541-ZEBA
 - Holley DTZ541-ZDBA
@@ -62,9 +66,16 @@ Alpha-Omega Tech has tested the Klax with the following meters (2023-08-22)
 - ISKRA MT 681-D4A51-K0p
 - FTL Tritschler VC2, VC3, TC2
 - Elster AS3000
-- UltraHeat 50 (Landis+Gyr, Siemens & neovac)
 - eBZ DD3 BZ06 ETA - ODZ1
 - DZG DVS74, DVS76, WS74
+
+**Heat meters**
+
+- UltraHeat 50 (Landis+Gyr, Siemens & neovac): ultrasonic heat meter, read via its optical interface (IEC 62056-21)
+
+**Note**
+
+- The Klax does not work with meters in Austria, because there the optical interface sends encrypted data
 
 ## Device specific Information
 
@@ -108,12 +119,24 @@ Alpha-Omega Tech has tested the Klax with the following meters (2023-08-22)
 - Now the device should be joined to the network and you can see the incoming telegrams in the `Live data` section
 - The first data packets should now arrive here
 - The data packets with port 3 are the data packets which show the power consumption
-- The displayed code is the payload with the encrypted contents, under Fields are then the data such as the battery level ("batteryPerc"), the electricity meter type ("meterType") and the consumption data ("values")
-- In the default configuration, the values are read out every 15 min are read out every 15 minutes and transmitted after 4 intervals
+- With the payload formatter below, the decoded payload contains the meter readings (e.g. `energy_kWh_inc@import`) and the battery level (`battery_perc_abs`), see [Example payload](#example-payload)
+- In the default configuration, the values are read out every 15 minutes and transmitted after 4 intervals (register filter 1 = 1.8.0, filter 2 = 2.8.0)
 - The first reading values are available after about one hour
 - The payload formatter should already be preset. If not, you can copy/paste it from below
 
 ## Payload formatter
+
+Based on the decoder from the manufacturer, adapted to the TTN v3 function `decodeUplink` (warnings are returned to TTN, strict mode errors fixed). The output is flattened for the InfluxDB: one entry per measuring interval with `offset_milliseconds`, like the Avelon Wisely sensors.
+
+Adjust the settings at the beginning of the HSLU section to the configuration of the device:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `MEASURE_INTERVAL_MIN` | `15` | Measuring interval in minutes, used for `offset_milliseconds` |
+| `FILTER_TAGS` | `["import", "export", "channel3", "channel4"]` | Channel per register filter 1 to 4 (default: filter 1 = OBIS 1.8.0, filter 2 = OBIS 2.8.0) |
+| `RAW_OUTPUT` | `false` | `true` returns the original nested output of the manufacturer decoder |
+
+Field names per unit of the register: Wh → `energy_kWh_inc`, varh → `reactiveEnergy_kvarh_inc`, VAh → `apparentEnergy_kVAh_inc` (all converted to k...), W → `power_W_abs`, var → `reactivePower_var_abs`, VA → `apparentPower_VA_abs`, V → `voltage_volt_abs`, A → `current_ampere_abs`, Hz → `frequency_Hz_abs`. Uplinks without meter values (config, info, register search) return `message_type`, `battery_perc_abs` and the decoded content as text in `details`.
 
 ```javascript
 'use strict';
@@ -664,12 +687,91 @@ function decodeKlax(bytes, port) {
   return decoder.decode(bytes);
 }
 
+// ===== HSLU flat output for InfluxDB =====
+// Adjust to the device configuration:
+// Measuring interval in minutes (default 15, the device sends every 4th interval)
+var MEASURE_INTERVAL_MIN = 15;
+// Tag per register filter (filter 1..4), default config: filter 1 = OBIS 1.8.0, filter 2 = OBIS 2.8.0
+var FILTER_TAGS = ["import", "export", "channel3", "channel4"];
+// true: return the original nested structure of the manufacturer decoder (debugging only)
+var RAW_OUTPUT = false;
+
+// Klax unit -> [field name, factor]
+var UNIT_FIELDS = {
+  'Wh':   ["energy_kWh_inc", 0.001],
+  'varh': ["reactiveEnergy_kvarh_inc", 0.001],
+  'VAh':  ["apparentEnergy_kVAh_inc", 0.001],
+  'W':    ["power_W_abs", 1],
+  'var':  ["reactivePower_var_abs", 1],
+  'VA':   ["apparentPower_VA_abs", 1],
+  'V':    ["voltage_volt_abs", 1],
+  'A':    ["current_ampere_abs", 1],
+  'Hz':   ["frequency_Hz_abs", 1]
+};
+
+function addValue(readings, age, filterId, unit, value) {
+  var map = UNIT_FIELDS[unit];
+  if (!map || typeof value !== "number" || !isFinite(value)) return;
+  var key = map[0] + "@" + (FILTER_TAGS[filterId] || ("filter" + (filterId + 1)));
+  if (!readings[age]) {
+    readings[age] = { offset_milliseconds: -age * MEASURE_INTERVAL_MIN * 60000 };
+  }
+  readings[age][key] = Math.round(value * map[1] * 1000) / 1000;
+}
+
+function flatten(decoded) {
+  var readings = [];
+  var payloads = decoded.payloads || [];
+  for (var p = 0; p < payloads.length; p++) {
+    var pl = payloads[p];
+    if (pl.type === "filter") {
+      // values[0] = now, values[i] = now - i * measuring interval
+      var reg = pl.register;
+      if (!reg.filterActive) continue;
+      for (var i = 0; i < reg.values.length; i++) {
+        if (reg.values[i].valid) addValue(readings, i, reg.filterId, reg.unit, reg.values[i].value);
+      }
+    } else if (pl.type === "historic") {
+      // payload version 0 (int32 values)
+      for (var r = 0; r < pl.registers.length; r++) {
+        var hr = pl.registers[r];
+        if (!hr.dataValid) continue;
+        for (var j = 0; j < hr.values.length; j++) addValue(readings, j, hr.filterId, hr.unit, hr.values[j]);
+      }
+    } else if (pl.type === "now") {
+      // connection test: current value per filter (registers[k] = filter k+1)
+      for (var k = 0; k < pl.registers.length; k++) {
+        var nr = pl.registers[k];
+        if (nr.filterSet && nr.filterValid) addValue(readings, 0, k, nr.unit, nr.values[0]);
+      }
+    }
+  }
+  var battery = decoded.header ? decoded.header.batteryPerc : undefined;
+  if (battery !== undefined && readings.length > 0 && !readings[0]) {
+    readings[0] = { offset_milliseconds: 0 };
+  }
+  // remove gaps (filters without valid values)
+  var out = [];
+  for (var a = 0; a < readings.length; a++) {
+    if (readings[a]) out.push(readings[a]);
+  }
+  if (out.length === 0) {
+    // no meter values (e.g. config/info uplink): flat object, details as text for the TTN console
+    var flat = { message_type: decoded.type || "unknown", details: JSON.stringify(decoded) };
+    if (battery !== undefined) flat.battery_perc_abs = battery;
+    return flat;
+  }
+  if (battery !== undefined) out[0].battery_perc_abs = battery;
+  return out;
+}
+
 // TTN v3 entry point
 function decodeUplink(input) {
   WARNINGS = [];
   var data;
   try {
     data = decodeKlax(input.bytes, input.fPort);
+    if (!RAW_OUTPUT) data = flatten(data);
   } catch (e) {
     return { errors: ["Decoding failed: " + e.message] };
   }
@@ -678,3 +780,43 @@ function decodeUplink(input) {
   return out;
 }
 ```
+
+### Example payload
+
+Example from the SML manual (fPort `3`, 4 register filters set, one message):
+
+```
+04 45 BD 11 03 0A 01 4C 47 5A 00 02 81 31 F7 01 11 0F 46 A4 10 00 46 A4 10 00 46 A4 10 00 46 A4 10 00 01 13 0F 46 A4 10 00 46 A4 10 00 46 A4 10 00 46 A4 10 00 01 15 0F 46 A4 10 00 46 A4 10 00 46 A4 10 00 46 A4 10 00 01 17 0F 46 A4 10 00 46 A4 10 00 46 A4 10 00 46 A4 10 00
+```
+
+- `04`: payload version 1, SML Klax
+- `45`: connection test false, registers configured, SML mode, battery 100 %
+- `BD 11`: message index 189, message 1 of 1
+- `03 ...`: server ID `0a014c475a00028131f7`
+- `01 ...` (4 x): register filter 1 to 4, unit Wh, 4 values each (one per measuring interval), here 21000 Wh
+
+Decoded (shortened, the entries for 30 and 45 minutes ago follow the same pattern):
+
+```json
+[
+  {
+    "offset_milliseconds": 0,
+    "energy_kWh_inc@import": 21,
+    "energy_kWh_inc@export": 21,
+    "energy_kWh_inc@channel3": 21,
+    "energy_kWh_inc@channel4": 21,
+    "battery_perc_abs": 100
+  },
+  {
+    "offset_milliseconds": -900000,
+    "energy_kWh_inc@import": 21,
+    "energy_kWh_inc@export": 21,
+    "energy_kWh_inc@channel3": 21,
+    "energy_kWh_inc@channel4": 21
+  }
+]
+```
+
+- Only valid values are returned, inactive filters are omitted (default configuration: only `@import` and `@export`)
+- With SF10 or slower the same data is split into several messages (`msgCnt` > 1), each message is decoded on its own
+- A connection test uplink contains payload ID `02` (registers NOW) with only the current value per filter
