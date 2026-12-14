@@ -28,6 +28,7 @@ nav = [
     "docs/sensors/avelon-wisely-carbonsense.md",
     "docs/sensors/avelon-wisely-standard.md",
     "docs/sensors/decentlab-dl-atm22.md",
+    "docs/sensors/dragino-aqs01-l.md",
     "docs/sensors/dragino-cs01-lb.md",
     "docs/sensors/dragino-lds02.md",
     "docs/sensors/dragino-lht65n-e3.md",
