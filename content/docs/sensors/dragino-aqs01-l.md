@@ -121,6 +121,14 @@ The background calibration can also be done with the button, see [Button Actions
 ### Alarms
 The device can send additional uplinks if thresholds are exceeded. Alarms reduce the battery life considerably.
 
+!!! tip "Save battery"
+    To save battery, disable both the temperature and the CO<sub>2</sub> alarm, either via the Bluetooth app (BLE configuration, see [User Manual](https://wiki.dragino.com/docs/LoRaWAN-End-Node/air-quality-water-quality-environmental/aqs01-l/)) or via downlink:
+
+    | Alarm       | Downlink (FPort 2) | AT command (Bluetooth)  |
+    |-------------|--------------------|-------------------------|
+    | Temperature | `0C016464`         | `AT+TEMPALARM=100,100`  |
+    | CO2         | `0C0200000000`     | `AT+CO2ALARM=0,0`       |
+
 - Temperature alarm: `0C01` + min + max (1 byte each, °C, `64` = not set), e.g. `0C01641E` alarm above 30 °C
 - CO<sub>2</sub> alarm: `0C02` + min + max (2 bytes each, ppm, `0000` = not set), e.g. `0C0200000578` alarm above 1400 ppm
 - Alarm check interval: `0D` + minutes, e.g. `0D14` = 20 minutes
