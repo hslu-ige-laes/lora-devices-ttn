@@ -105,8 +105,8 @@ The time interval in minutes at which the sensor queries the current values.
 - Now you can see the incoming telegrams in the tab Data, but their content, the payload, is cryptic...!<br>
 - We need to tell the "The Things Network" where to find e.g. the temperature etc. in these cryptic numbers and letters. We can do that with configuring a "Payload Decoder Function".
 
-1. [Log in](https://console.thethingsnetwork.org/applications) and open the `application`
-2. Select the tab `Payload Formats > decoder` and copy/paste the following code:
+1. [Log in](https://eu1.cloud.thethings.network/console/) and open the `application` or the `end device`
+2. Select `Payload formatters > Uplink`, choose `Formatter type: Custom Javascript formatter` and copy/paste the following code:
 
 ```javascript
 function str1(str2) {
@@ -171,7 +171,7 @@ function getMyDate(str) {
     return year + '-' + getzf(month) + '-' + getzf(day) + ' ' + getzf(hour) + ':' + getzf(min) + ':' + getzf(sec);
 }
 
-function Decoder(bytes, port) {
+function decodeLht65n(bytes, port) {
     let ext = bytes[6] & 0x0F;
     let pollMessageStatus = (bytes[6] >> 6) & 0x01;
     let retransmissionStatus = (bytes[6] >> 7) & 0x01;
@@ -181,9 +181,9 @@ function Decoder(bytes, port) {
     if (port === 3 && (bytes[2] === 0x01 || bytes[2] === 0x02 || bytes[2] === 0x03 || bytes[2] === 0x04)) {
         let array1 = [];
         let bytes1 = "0x";
-        let str1 = str1(bytes);
-        let str2 = str1.substring(0, 6);
-        let str3 = str1.substring(6);
+        let hexStr = str1(bytes);
+        let str2 = hexStr.substring(0, 6);
+        let str3 = hexStr.substring(6);
         let reg = /.{4}/g;
         let rs = str3.match(reg);
         rs.push(str3.substring(rs.join('').length));
@@ -221,7 +221,8 @@ function Decoder(bytes, port) {
                 sensor = "LHT65N-PIR";
                 break;
         }
-        subBand = bytes[4] === 0xff ? "NULL" : bytes[4];
+        let subBand = bytes[4] === 0xff ? "NULL" : bytes[4];
+        let freqBand;
         switch (bytes[3]) {
             case 0x01:
                 freqBand = "EU868";
@@ -294,6 +295,18 @@ function Decoder(bytes, port) {
         }
     }
 }
+
+// TTN v3 entry point
+function decodeUplink(input) {
+    var result = decodeLht65n(input.bytes, input.fPort);
+    if (!result) {
+        return { errors: ["Unsupported payload (fPort " + input.fPort + ", length " + input.bytes.length + ")"] };
+    }
+    if (result.errors) {
+        return { errors: result.errors };
+    }
+    return { data: result };
+}
 ```
 
 3. Copy/Paste the following test payload into the field `Payload` and press `Test`
@@ -304,10 +317,10 @@ CC 35 09 1D 02 6E 01 7F FF 7F FF
 4. You should see the following result
 ```json
 {
-  "battery_state": 3,
-  "battery_volt": 3.125,
-  "humidity_perc@internal": 62.2,
-  "temperature_degrC@internal": 23.33
+  "battery_volt_abs": 3.125,
+  "battery_state_abs": 3,
+  "temperature_degrC_abs@internal": 23.33,
+  "humidity_perc_abs@internal": 62.2
 }
 ```
 

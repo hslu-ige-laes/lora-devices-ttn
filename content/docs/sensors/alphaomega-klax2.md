@@ -136,7 +136,10 @@ function debug(msg) {
   }
 }
 
+var WARNINGS = [];
+
 function warning(msg) {
+  WARNINGS.push(msg);
   console.log('[WARNING] ' + msg);
 }
 
@@ -238,8 +241,8 @@ function decodeInt32BE(data) {
   return decodeIntN(data, 32, true);
 }
 
-IEE754_FLOAT_MANTISSA_BITS = 23
-IEE754_FLOAT_EXPONENT_BITS = 8
+var IEE754_FLOAT_MANTISSA_BITS = 23
+var IEE754_FLOAT_EXPONENT_BITS = 8
 
 function decodeIEE754FloatBE(data) {
   var mantissa = data[3] | (data[2] << 8) | ((data[1] & 0x7f) << 16);
@@ -265,8 +268,8 @@ function decodeIEE754FloatBE(data) {
   }
 }
 
-IEE754_DOUBLE_MANTISSA_BITS = 52
-IEE754_DOUBLE_EXPONENT_BITS = 11
+var IEE754_DOUBLE_MANTISSA_BITS = 52
+var IEE754_DOUBLE_EXPONENT_BITS = 11
 
 function decodeIEE754DoubleBE(data) {
   var mantissa = data[7] | (data[6] << 8) | (data[5] << 16) | (data[4] << 24);
@@ -426,7 +429,7 @@ function decodeModbusFilter(data, len) {
   var filterType = MODBUS_FILTER_TYPES[(data[0] & 0xf0) >> 4];
   var registerValid = (data[1] & 0xf);
   data = data.slice(2);
-  values = [ ];
+  var values = [ ];
   var i = 0;
   while (data.length >= len) {
     values.push({ 'valid': (registerValid & (1 << i)) > 0, 'value': filterType.decode(data) });
@@ -648,16 +651,30 @@ function getDecoder(port) {
   return null;
 }
 
-function Decoder(bytes, port) {
+function decodeKlax(bytes, port) {
   var decoder = getDecoder(port);
   if(!decoder) {
     warning('No decoder for port ' + port + ' found');
     return { 'port': port, 'rawData': bytes };
   }
-  if(bytes.len < decoder.minLen) {
-    warning('Message too short for decoder "' + decoder.name + '", got ' + bytes.len + ' bytes need at least ' + decoder.minLen + ' bytes');
+  if(bytes.length < decoder.minLen) {
+    warning('Message too short for decoder "' + decoder.name + '", got ' + bytes.length + ' bytes need at least ' + decoder.minLen + ' bytes');
     return { 'port': port, 'rawData': bytes };
   }
   return decoder.decode(bytes);
+}
+
+// TTN v3 entry point
+function decodeUplink(input) {
+  WARNINGS = [];
+  var data;
+  try {
+    data = decodeKlax(input.bytes, input.fPort);
+  } catch (e) {
+    return { errors: ["Decoding failed: " + e.message] };
+  }
+  var out = { data: data };
+  if (WARNINGS.length > 0) out.warnings = WARNINGS;
+  return out;
 }
 ```
