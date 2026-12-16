@@ -12,6 +12,8 @@ title: pFlow - E3R
 
 The E3R is a LoRaWAN Ultrasonic Heat Flow Meter.
 
+We use the **stainless steel variant**, which is suitable for pipes made of stainless steel, carbon steel and PVC.
+
 </div>
 <div class="page-intro__media" markdown>
 
@@ -25,11 +27,27 @@ The E3R is a LoRaWAN Ultrasonic Heat Flow Meter.
 - Price ca. CHF 350.- (03.06.2025)
 - Built-in sensors
     - <b>Water Flow</b>, [m3/h]
-- Pipe size range: DN20,DN25,DN32,DN40,DN50,DN65,DN80
+- Variant: stainless steel (pipe materials: stainless steel, carbon steel, PVC)
+- Pipe size range: DN20,DN25,DN32,DN40,DN50,DN65,DN80 (see [Pipe Diameters](#pipe-diameters))
 - Power Supply: 10-36 VDC/500mA
 - LoRaWAN version: 1.0.2
 - LoRaWAN device class: C
 - Modbus as well available
+
+### Pipe Diameters
+Valid for the stainless steel variant (pipe materials: stainless steel, carbon steel, PVC).
+
+| Nominal inner diameter | Pipe outer diameter<br>total range [mm] | Pipe outer diameter<br>without rubber [mm] | Pipe outer diameter<br>with rubber [mm] | Measurable flow range<br>(0.03 - 5 m/s) [m3/h] |
+|---|---|---|---|---|
+| DN20 | 21 - 29 | 25 - 29 | 21 - 25 | 0.04 - 6 |
+| DN25 | 28 - 36 | 32 - 36 | 28 - 32 | 0.05 - 9 |
+| DN32 | 35 - 43 | 39 - 43 | 35 - 39 | 0.09 - 15 |
+| DN40 | 46 - 54 | 50 - 54 | 46 - 50 | 0.13 - 23 |
+| DN50 | 59 - 67 | 63 - 67 | 59 - 63 | 0.20 - 35 |
+| DN65 | 72 - 80 | 76 - 80 | 72 - 76 | 0.35 - 60 |
+| DN80 | 83 - 91 | 87 - 91 | 83 - 87 | 0.55 - 90 |
+
+With rubber: stick the attached rubber pads on both sides of the inner wall of the pipe clamp.
 
 ## Documents
 - tbd
