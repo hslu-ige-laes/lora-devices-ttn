@@ -61,18 +61,26 @@ With rubber: stick the attached rubber pads on both sides of the inner wall of t
 
 ## Settings (mandatory!)
 
+!!! danger "WARNING – Never set the uplink interval below 15 min"
+
+    The device always sends with **SF9** (fixed), one telegram takes 0.288 s of airtime. The TTN fair use policy allows max. 30 s of uplink airtime per device and day:
+
+    - 15 min interval: 96 telegrams/day x 0.288 s = 27.6 s/day (ok)
+    - 10 min interval: 144 telegrams/day x 0.288 s = 41.5 s/day (**not allowed**)
+
 1. On the device, go to `Device Settings / 3. Communication / 4. Lora USC` and set it to `868100000 Hz`
     - you can enter the `Device Settings` by pressing the button with the three lines on the device
-2. Make shure, that in ttn `Device Class C` is configured under `Network layer`
-3. Reset Lora (in `Device Settings / 3. Communication / 8. Reset Lora`) 
-4. Mount the device on the pipe
+2. Set the sampling rate (uplink interval) in `Device Settings / 3. Communication / 9. Up Link Time` to **15 min or longer**
+3. Make shure, that in ttn `Device Class C` is configured under `Network layer`
+4. Reset Lora (in `Device Settings / 3. Communication / 8. Reset Lora`) 
+5. Mount the device on the pipe
     - use a lot of ultrasonic contact gel on the ultrasonic contacts
     - mount as well the temperature sensors with thermal paste
-5. Set the pipe Diameter, Wall Thickness and Pipe Material (in `Device Settings / 1. Pipe Parameter`)
+6. Set the pipe Diameter, Wall Thickness and Pipe Material (in `Device Settings / 1. Pipe Parameter`)
     - the thickness could also be measured with a separate ultrasonic thickness sensor
-6. Stop the water flow in the hydraulic circuit and make a zero set (in `Device Settings / 5. Select Setting / 4. Reset Zero`)
-7. Start the water flow, done
-8. If possible (recommended):
+7. Stop the water flow in the hydraulic circuit and make a zero set (in `Device Settings / 5. Select Setting / 4. Reset Zero`)
+8. Start the water flow, done
+9. If possible (recommended):
     - Make a paralell measurement with a high quality ultrasonic flow meter
     - Calculate the correction factor and set it in the device (in `Device Settings / 6. Calibration / 1. Scale Factor`)
 
