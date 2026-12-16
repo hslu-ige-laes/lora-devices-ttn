@@ -22,6 +22,10 @@ We use the **stainless steel variant**, which is suitable for pipes made of stai
 </div>
 </div>
 
+!!! danger "WARNING – Select the device by the pipe outer diameter in mm, not by the DN size"
+    The DN size marked on the device does **not** match the pipe dimension for all pipe types.
+    Measure the **outer diameter of the pipe in mm** and select the device according to the table [Pipe Diameters](#pipe-diameters).
+
 ## Specifications
 - indoor device
 - Price ca. CHF 350.- (03.06.2025)
@@ -37,7 +41,7 @@ We use the **stainless steel variant**, which is suitable for pipes made of stai
 ### Pipe Diameters
 Valid for the stainless steel variant (pipe materials: stainless steel, carbon steel, PVC).
 
-| Nominal inner diameter | Pipe outer diameter<br>total range [mm] | Pipe outer diameter<br>without rubber [mm] | Pipe outer diameter<br>with rubber [mm] | Measurable flow range<br>(0.03 - 5 m/s) [m3/h] |
+| Device label | Pipe outer diameter<br>total range [mm] | Pipe outer diameter<br>without rubber [mm] | Pipe outer diameter<br>with rubber [mm] | Measurable flow range<br>(0.03 - 5 m/s) [m3/h] |
 |---|---|---|---|---|
 | DN20 | 21 - 29 | 25 - 29 | 21 - 25 | 0.04 - 6 |
 | DN25 | 28 - 36 | 32 - 36 | 28 - 32 | 0.05 - 9 |
