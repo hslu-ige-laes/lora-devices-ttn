@@ -70,7 +70,7 @@ With rubber: stick the attached rubber pads on both sides of the inner wall of t
 
 1. On the device, go to `Device Settings / 3. Communication / 4. Lora USC` and set it to `868100000 Hz`
     - you can enter the `Device Settings` by pressing the button with the three lines on the device
-2. Set the sampling rate (uplink interval) in `Device Settings / 3. Communication / 9. Up Link Time` to **15 min or longer**
+2. Set the sampling rate (uplink interval) in `Device Settings / 3. Communication / 9. Up Link Time` to **900 s (15 min) or longer**
 3. Make shure, that in ttn `Device Class C` is configured under `Network layer`
 4. Reset Lora (in `Device Settings / 3. Communication / 8. Reset Lora`) 
 5. Mount the device on the pipe
