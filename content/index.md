@@ -23,7 +23,7 @@ hide:
     <span class="category-card__body">
       <span class="category-card__title">Climate &amp; Air</span>
       <span class="category-card__text">Temperature, humidity, CO<sub>2</sub>, VOC, light – indoor comfort and outdoor weather.</span>
-      <span class="category-card__more">15 devices &rarr;</span>
+      <span class="category-card__more">16 devices &rarr;</span>
     </span>
   </a>
   <a class="category-card" href="docs/sensors/?category=energy">

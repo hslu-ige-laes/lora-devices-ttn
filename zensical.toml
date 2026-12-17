@@ -47,6 +47,7 @@ nav = [
     "docs/sensors/oxon-buttonboard.md",
     "docs/sensors/pflow-e3r.md",
     "docs/sensors/plenom-kuando-busylight.md",
+    "docs/sensors/rakwireless-qingping-co2-t-h.md",
     "docs/sensors/seeedstudio-sensecap-s2100.md",
     "docs/sensors/seeedstudio-sensecap-s2102.md",
     "docs/sensors/seeedstudio-sensecap-s2103.md",
