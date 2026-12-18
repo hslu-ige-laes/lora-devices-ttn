@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{#- Unlisted pages: "robots: noindex, nofollow" in the front matter -#}
+{% block extrahead %}
+  {{ super() }}
+  {% if page.meta and page.meta.robots %}
+    <meta name="robots" content="{{ page.meta.robots }}">
+  {% endif %}
+{% endblock %}
