@@ -127,7 +127,7 @@ Value in seconds. Never below 15 min, see [Settings](#settings-mandatory).
 |--------|---------|
 | Set zero (only when the water flow is stopped) | `00 01` |
 | Clear the cumulative values (**deletes the meter readings**) | `00 02` |
-| LoRa reconnect time, 2 bytes in **days** | `00 05 00 07` = 7 days (default) |
+| LoRa reconnect time, 2 bytes in **days** | `00 05 00 07` = 7 days (default, recommended)<br>`00 05 00 01` = 1 day |
 | Reset LoRa | `00 06` |
 | Set the time, 4 bytes Unix timestamp | `01 00 68 5C CA B4` = 26.06.2025 04:21:08 UTC |
 
