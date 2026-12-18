@@ -35,7 +35,7 @@ We use the **stainless steel variant**, which is suitable for pipes made of stai
 - Pipe size range: DN20,DN25,DN32,DN40,DN50,DN65,DN80 (see [Pipe Diameters](#pipe-diameters))
 - Power Supply: 10-36 VDC/500mA
 - LoRaWAN version: 1.0.2
-- LoRaWAN device class: C (not confirmed, use it as class A, see [Settings](#settings-mandatory))
+- LoRaWAN device class: C
 - Modbus as well available
 
 ### Pipe Diameters
@@ -75,8 +75,7 @@ With rubber: stick the attached rubber pads on both sides of the inner wall of t
 1. On the device, go to `Device Settings / 3. Communication / 4. Lora USC` and set it to `868100000 Hz`
     - you can enter the `Device Settings` by pressing the button with the three lines on the device
 2. Set the sampling rate (uplink interval) in `Device Settings / 3. Communication / 9. Up Link Time` to **900 s (15 min) or longer**
-3. Make sure that in TTN `Device Class C` is **disabled** under `Network layer`
-    - if it is enabled and the device does not listen all the time, downlinks get lost
+3. Make sure that in TTN `Device Class C` is **enabled** under `Network layer`
 4. Reset Lora (in `Device Settings / 3. Communication / 8. Reset Lora`) 
 5. Mount the device on the pipe
     - use a lot of ultrasonic contact gel on the ultrasonic contacts
@@ -98,10 +97,10 @@ With rubber: stick the attached rubber pads on both sides of the inner wall of t
 2. Change the `FPort` to `85`
 3. Copy/paste the payload from one of the tables below into the `Payload` field
 4. Press `Send`
-5. The device receives the downlink after its next uplink. Then check the value on the device.
+5. The device receives the downlink immediately (class C). Then check the value on the device.
 
 !!! info "Downlink does not arrive?"
-    Check that `Device Class C` is **disabled** in TTN under `Network layer`. After a change, reset LoRa on the device (`Device Settings / 3. Communication / 8. Reset Lora`) and wait for the next uplink.
+    Check that `Device Class C` is **enabled** in TTN under `Network layer`. After a change, reset LoRa on the device (`Device Settings / 3. Communication / 8. Reset Lora`) and wait for the first uplink.
 
 ### Uplink Interval
 Value in seconds. Never below 15 min, see [Settings](#settings-mandatory).
@@ -128,9 +127,10 @@ Value in seconds. Never below 15 min, see [Settings](#settings-mandatory).
 |--------|---------|
 | Set zero (only when the water flow is stopped) | `00 01` |
 | Clear the cumulative values (**deletes the meter readings**) | `00 02` |
-| LoRa reconnect time, 2 bytes in seconds | `00 05 54 60` = 6 h |
 | Reset LoRa | `00 06` |
 | Set the time, 4 bytes Unix timestamp | `01 00 68 5C CA B4` = 26.06.2025 04:21:08 UTC |
+
+The command for the LoRa reconnect time (`00 05`) had no visible effect in our test.
 
 ## Payload Decoder
 
