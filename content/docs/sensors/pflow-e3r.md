@@ -91,8 +91,8 @@ With rubber: stick the attached rubber pads on both sides of the inner wall of t
 
 ## Change Settings over Downlink messages
 
-!!! warning "Not tested"
-    The downlinks are based on the instruction set of the manufacturer.
+!!! info "Tested: uplink interval 15 min and 30 min"
+    The other commands are not tested. They are based on the instruction set of the manufacturer.
 
 1. In the TTN Console on the device view, select the device and change to the tab `Messaging`, select `Downlink`
 2. Change the `FPort` to `85`
