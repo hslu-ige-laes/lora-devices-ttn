@@ -13,7 +13,9 @@ search:
 - Manufacturer: <a href="https://www.dragino.com/" target="_blank">Dragino</a>
 - Product: <a href="https://www.dragino.com/products/lora-lorawan-gateway/item/200-lps8n.html" target="_blank">LPS8N Indoor LoRaWAN Gateway</a>
 
-The LPS8N is an indoor LoRaWAN gateway with Ethernet and Wi-Fi. It is the successor of the LPS8. LTE is available as an option.
+The LPS8N is an indoor LoRaWAN gateway with Ethernet and Wi-Fi. It is the successor of the LPS8.
+
+We use the **4G version** with LTE.
 
 </div>
 <div class="page-intro__media" markdown>
@@ -25,11 +27,11 @@ The LPS8N is an indoor LoRaWAN gateway with Ethernet and Wi-Fi. It is the succes
 
 ## Specifications
 - indoor device
-- Price ca. CHF 139.-, with LTE ca. CHF 189.- (19.12.2026)
-- Internet connection: Ethernet or Wi-Fi (2.4 GHz), LTE only in the 4G version (Micro SIM)
+- Price ca. CHF 189.-, without LTE ca. CHF 139.- (19.12.2026)
+- Internet connection: LTE (**Micro SIM**), Ethernet or Wi-Fi (2.4 GHz)
 - LoRa: 8 channels, EU868, chip SX1302
 - Power Supply: 5 VDC / 2 A, USB-C (power adapter included)
-- Antenna: 1 x LoRa (external), 4G version with an additional LTE antenna
+- Antennas: 1 x LoRa and 1 x LTE (external)
 - Size: 120 x 120 x 30 mm
 - Weight: 187 g
 
@@ -57,8 +59,8 @@ The LPS8N is an indoor LoRaWAN gateway with Ethernet and Wi-Fi. It is the succes
 - [User Manual (online)](https://wiki.dragino.com/docs/LoRaWAN-Gateway/indoor-gateways/lps8n/)
 
 ## Ordering Info
-- Part Number: LPS8N-868
-- [Ordering Link](https://www.bastelgarage.ch/lps8n-indoor-multichannel-lorawan-gateway-1-2362)
+- Part Number: LPS8N-868-EC25-E
+- [Ordering Link](https://www.bastelgarage.ch/lps8n-4g-indoor-multichannel-lorawan-gateway-1-2363)
 
 ## Adding the Gateway to TTN
 See [Gateway onboarding](onboarding.md).

@@ -11,7 +11,7 @@ How to configure a new gateway and add it to The Things Network (TTN).
 
 **You need**
 
-- Gateway with antenna and power supply. Connect the antenna **before** the power supply
+- Gateway with antenna and power supply. Connect all antennas **before** the power supply
 - PC with Wi-Fi and Ethernet port, Ethernet cable
 - LTE gateways: SIM card and its PIN
 - Access to the gateway Excel, TTN and the mdb
@@ -54,15 +54,15 @@ Only for LTE gateways.
 
 | Gateway | Menu |
 |---|---|
-| RAK, WisGateOS 2 (RAK7268V2, RAK7268CV2) | `LoRa > Configuration` |
+| RAK, WisGateOS 2 (RAK7268CV2) | `LoRa > Configuration` |
 | RAK, WisGateOS 1 (RAK7268C, RAK7240) | `LoRa Network > Network Settings` |
 | Dragino | `LoRa > LoRa` (region) and `LoRaWAN > LoRaWAN` (server: `The Things Network V3`) |
 
 ## 4. Change from Wi-Fi to Ethernet Access
 So that the Wi-Fi of the gateway can be switched off.
 
-!!! warning "RAK: only for gateways with LTE"
-    Step 1 switches off the internet connection over the Ethernet cable (WAN). Skip it if the gateway gets its internet over Ethernet, e.g. the RAK7268V2.
+!!! warning "RAK: only if the gateway gets its internet over LTE"
+    Step 1 switches off the internet connection over the Ethernet cable (WAN). Skip it if the gateway gets its internet over Ethernet.
 
 1. RAK only: enable Ethernet under `Network > LAN`. WAN over Ethernet is then switched off
 2. Connect the PC to the gateway with an Ethernet cable (LG308: port `LAN`)

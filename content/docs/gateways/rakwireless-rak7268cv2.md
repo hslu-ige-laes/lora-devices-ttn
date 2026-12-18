@@ -13,7 +13,9 @@ search:
 - Manufacturer: <a href="https://www.rakwireless.com/" target="_blank">RAKwireless</a>
 - Product: <a href="https://docs.rakwireless.com/product-categories/wisgate/rak7268v2/overview/" target="_blank">WisGate Edge Lite 2</a>
 
-The RAK7268CV2 is an indoor LoRaWAN gateway with LTE, Ethernet and Wi-Fi. The `C` stands for cellular (LTE).
+The RAK7268CV2 is an indoor LoRaWAN gateway with LTE, Ethernet and Wi-Fi. The LTE antennas are inside the device.
+
+There is also a version [with 2 external LTE antennas](rakwireless-rak7268cv2-ext-lte.md).
 
 </div>
 <div class="page-intro__media" markdown>
@@ -32,7 +34,7 @@ The RAK7268CV2 is an indoor LoRaWAN gateway with LTE, Ethernet and Wi-Fi. The `C
 - Power Supply: 12 VDC / 1 A (power adapter included) or PoE (IEEE 802.3af)
     - some versions have a 9 - 24 VDC input, check the label on the device
 - Power consumption: typically 3 W
-- Antenna: 1 x LoRa (external, RP-SMA), LTE internal or external (depending on the version)
+- Antenna: 1 x LoRa (external, RP-SMA), LTE internal
 - Protection: IP30
 - Operating temperature: -10 ... +55 °C
 - Size: 166 x 127.5 x 36 mm (without antenna)
@@ -56,7 +58,7 @@ The RAK7268CV2 is an indoor LoRaWAN gateway with LTE, Ethernet and Wi-Fi. The `C
 | ETH | On / Off | Cable connected / not connected |
 | ETH | Flashing | Sending or receiving data |
 
-![Position of the LEDs and connectors](rakwireless-rak7268v2_02.jpg){ width="700" loading="lazy" }
+![Position of the LEDs and connectors](rakwireless-rak7268cv2_02.jpg){ width="700" loading="lazy" }
 
 ## Reset Button
 
