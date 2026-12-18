@@ -91,10 +91,10 @@ With rubber: stick the attached rubber pads on both sides of the inner wall of t
 ## Change Settings over Downlink messages
 
 !!! warning "Not tested"
-    The downlinks are based on the instruction set of the manufacturer. The `FPort` is not documented, try `3` (the one of the uplinks).
+    The downlinks are based on the instruction set of the manufacturer.
 
 1. In the TTN Console on the device view, select the device and change to the tab `Messaging`, select `Downlink`
-2. Set the `FPort`
+2. Change the `FPort` to `85`
 3. Copy/paste the payload from one of the tables below into the `Payload` field
 4. Press `Send`
 
