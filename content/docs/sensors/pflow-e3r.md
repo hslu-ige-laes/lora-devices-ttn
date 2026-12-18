@@ -68,6 +68,10 @@ With rubber: stick the attached rubber pads on both sides of the inner wall of t
     - 15 min interval: 96 telegrams/day x 0.288 s = 27.6 s/day (ok)
     - 10 min interval: 144 telegrams/day x 0.288 s = 41.5 s/day (**not allowed**)
 
+!!! info "Settings can not be changed? The device is locked"
+
+    If a password has been set for the LoRa Switch, the system is locked. To unlock it, go to `Menu 3-11 (LoRa Switch)`.
+
 1. On the device, go to `Device Settings / 3. Communication / 4. Lora USC` and set it to `868100000 Hz`
     - you can enter the `Device Settings` by pressing the button with the three lines on the device
 2. Set the sampling rate (uplink interval) in `Device Settings / 3. Communication / 9. Up Link Time` to **900 s (15 min) or longer**
@@ -84,7 +88,51 @@ With rubber: stick the attached rubber pads on both sides of the inner wall of t
     - Make a paralell measurement with a high quality ultrasonic flow meter
     - Calculate the correction factor and set it in the device (in `Device Settings / 6. Calibration / 1. Scale Factor`)
 
+## Change Settings over Downlink messages
+
+!!! warning "Not tested"
+    The downlinks are based on the instruction set of the manufacturer. The `FPort` is not documented, try `3` (the one of the uplinks).
+
+1. In the TTN Console on the device view, select the device and change to the tab `Messaging`, select `Downlink`
+2. Set the `FPort`
+3. Copy/paste the payload from one of the tables below into the `Payload` field
+4. Press `Send`
+
+### Uplink Interval
+Value in seconds. Never below 15 min, see [Settings](#settings-mandatory).
+
+| Interval | Payload |
+|----------|---------|
+| 15 min | `01 01 03 84` |
+| 30 min | `01 01 07 08` |
+| 60 min | `01 01 0E 10` |
+
+### Pipe and Measurement
+
+| Setting | Command | Value | Example |
+|---------|---------|-------|---------|
+| Pipe material | `01 02` | 1 byte: `00` carbon steel, `01` stainless steel, `04` copper, `05` PVC | `01 02 01` = stainless steel |
+| Pipe outer diameter | `01 03` | 2 bytes, mm x 100 | `01 03 0F A0` = 40 mm |
+| Pipe wall thickness | `01 04` | 2 bytes, mm x 100 | `01 04 00 A0` = 1.6 mm |
+| K factor | `01 06` | 2 bytes, factor x 1000 | `01 06 03 F2` = 1.01 |
+| Low flow cutoff | `01 07` | 2 bytes, m/s x 10000 | `01 07 03 F2` = 0.101 m/s |
+
+### System
+
+| Action | Payload |
+|--------|---------|
+| Set zero (only when the water flow is stopped) | `00 01` |
+| Clear the cumulative values (**deletes the meter readings**) | `00 02` |
+| LoRa reconnect time, 2 bytes in seconds | `00 05 00 32` = 50 s |
+| Reset LoRa | `00 06` |
+| Set the time, 4 bytes Unix timestamp | `01 00 68 5C CA B4` = 26.06.2025 04:21:08 UTC |
+
 ## Payload Decoder
+
+The device sends the energy in **GJ x 100**. The decoder converts it to kWh: `raw / 0.36` (1 kWh = 0.0036 GJ). One step is 0.01 GJ = 2.78 kWh.
+
+!!! warning "Decoder changed on 18.12.2026"
+    Older versions showed GJ as kWh. Update the decoder in TTN and multiply old energy values by 277.78.
 
 ```javascript
 function decodeUplink(input) {
@@ -99,8 +147,8 @@ function readUplinkInfo(bytes) {
     
     uplink["volumeFlow_m3perh_abs"] = readUInt32(0, bytes) / 100;
     uplink["volume_m3_inc"] = readUInt32(4, bytes) / 100;
-    uplink["energy_kWh_inc@heating"] = readUInt32(13,bytes) /100;
-    uplink["energy_kWh_inc@cooling"] = readUInt32(19,bytes) / 100;
+    uplink["energy_kWh_inc@heating"] = gjToKwh(readUInt32(13, bytes));
+    uplink["energy_kWh_inc@cooling"] = gjToKwh(readUInt32(19, bytes));
     uplink["temperature_degrC_abs@return"] = readUInt16(11,bytes) / 100;
     uplink["temperature_degrC_abs@flow"] = readUInt16(17,bytes) / 100;
     uplink["velocity_mpers_abs"] = readUInt16(8, bytes) / 100;
@@ -110,6 +158,11 @@ function readUplinkInfo(bytes) {
 }
 
 // helper functions
+
+// raw value is GJ * 100, 1 kWh = 0.0036 GJ -> raw / 100 / 0.0036 = raw / 0.36
+function gjToKwh(raw) {
+    return Math.round(raw / 0.36 * 100) / 100;
+}
 
 function readUInt32(index, bytes) {
     var value = (bytes[index] << 24 & 0xff000000) | (bytes[index + 1] << 16 & 0x00ff0000)  | (bytes[index + 2] << 8 & 0x0000ff00) | (bytes[index + 3] & 0x000000ff);
