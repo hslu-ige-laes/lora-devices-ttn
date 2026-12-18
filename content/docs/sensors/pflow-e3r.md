@@ -90,6 +90,9 @@ With rubber: stick the attached rubber pads on both sides of the inner wall of t
 
 ## Change Settings over Downlink messages
 
+!!! danger "WARNING – Do not use `Confirmed downlink`"
+    TTN repeats it every 5 min until the next uplink, and the device may stop sending. Send each downlink only once and wait one full uplink interval.
+
 !!! info "Tested: uplink interval 15 min and 30 min, LoRa reconnect time"
     The other commands are not tested. They are based on the instruction set of the manufacturer.
 
