@@ -90,7 +90,7 @@ With rubber: stick the attached rubber pads on both sides of the inner wall of t
 
 ## Change Settings over Downlink messages
 
-!!! info "Tested: uplink interval 15 min and 30 min"
+!!! info "Tested: uplink interval 15 min and 30 min, LoRa reconnect time"
     The other commands are not tested. They are based on the instruction set of the manufacturer.
 
 1. In the TTN Console on the device view, select the device and change to the tab `Messaging`, select `Downlink`
@@ -127,10 +127,11 @@ Value in seconds. Never below 15 min, see [Settings](#settings-mandatory).
 |--------|---------|
 | Set zero (only when the water flow is stopped) | `00 01` |
 | Clear the cumulative values (**deletes the meter readings**) | `00 02` |
+| LoRa reconnect time, 2 bytes in **days** | `00 05 00 07` = 7 days (default) |
 | Reset LoRa | `00 06` |
 | Set the time, 4 bytes Unix timestamp | `01 00 68 5C CA B4` = 26.06.2025 04:21:08 UTC |
 
-The command for the LoRa reconnect time (`00 05`) had no visible effect in our test.
+LoRa reconnect time: the manufacturer specifies seconds, but the device shows the value in days (`00 05 02 58` = 600 d).
 
 ## Payload Decoder
 
