@@ -25,7 +25,7 @@ The RAK7268C is an indoor LoRaWAN gateway with LTE, Ethernet and Wi-Fi. The `C` 
 
 ## Specifications
 - indoor device
-- Price: not found in Swiss shops anymore. Newer model [RAK7268CV2](rakwireless-rak7268cv2.md) ca. CHF 239.- (19.12.2026)
+- Price: not sold by Bastelgarage. Newer model [RAK7268CV2](rakwireless-rak7268cv2.md) ca. CHF 239.- (19.12.2026)
 - Internet connection: LTE (Nano SIM), Ethernet or Wi-Fi (2.4 GHz)
 - LoRa: 8 channels, EU868, chip SX1302
 - Firmware: WisGateOS 1

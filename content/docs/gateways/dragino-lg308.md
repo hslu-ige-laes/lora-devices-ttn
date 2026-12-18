@@ -25,7 +25,7 @@ The LG308 is an indoor LoRaWAN gateway with two Ethernet ports and Wi-Fi. LTE is
 
 ## Specifications
 - indoor device
-- Price ca. EUR 231.- without VAT (19.12.2026)
+- Price: not sold by Bastelgarage. Newer model [LPS8N](dragino-lps8n.md) ca. CHF 139.- without LTE (19.12.2026)
 - Internet connection: Ethernet or Wi-Fi (2.4 GHz), LTE only in the version LG308-868-EC25
 - LoRa: 8 channels, EU868, chip SX1301
 - Power Supply: 12 VDC / 1 A (power adapter included)
@@ -51,7 +51,7 @@ The LG308 is an indoor LoRaWAN gateway with two Ethernet ports and Wi-Fi. LTE is
 
 ## Ordering Info
 - Part Number: LG308-868
-- [Ordering Link](https://industry-electronics.com/dragino/lg308-868-gateway-lora-indoor-lieske_1020920.htm) (business customers only, not in stock on 19.12.2026)
+- Replacement: [LPS8N](dragino-lps8n.md)
 
 ## Adding the Gateway to TTN
 See [Gateway onboarding](onboarding.md).

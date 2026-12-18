@@ -28,7 +28,7 @@ The RAK7240 is an outdoor LoRaWAN gateway with Ethernet (PoE), Wi-Fi and GPS. LT
 
 ## Specifications
 - outdoor device
-- Price: not found in Swiss shops anymore. Newer model RAK7240CV2 (LTE) ca. CHF 409.- without LoRa antenna (19.12.2026)
+- Price: not sold by Bastelgarage. Newer model RAK7240CV2 (LTE) ca. CHF 409.- without LoRa antenna (19.12.2026)
 - Internet connection: Ethernet or Wi-Fi (2.4 GHz), LTE depending on the version (Nano SIM)
 - LoRa: 8 channels (optional 16), EU868, chip SX1301
 - Firmware: WisGateOS 1

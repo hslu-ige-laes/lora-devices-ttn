@@ -25,7 +25,7 @@ The LPS8 is an indoor LoRaWAN gateway with Ethernet and Wi-Fi. It has no LTE.
 
 ## Specifications
 - indoor device
-- Price: not found in Swiss shops anymore. Newer model [LPS8N](dragino-lps8n.md) ca. CHF 139.- (19.12.2026)
+- Price: not sold by Bastelgarage. Newer model [LPS8N](dragino-lps8n.md) ca. CHF 139.- (19.12.2026)
 - Internet connection: Ethernet or Wi-Fi (2.4 GHz)
 - LoRa: 8 channels, EU868, chip SX1308
 - Power Supply: 5 VDC / 2 A, USB-C

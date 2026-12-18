@@ -29,7 +29,7 @@ There is also a version with [internal LTE antennas](rakwireless-rak7268cv2.md).
 
 ## Specifications
 - indoor device
-- Price: not found for this version. The version with internal LTE antennas costs ca. CHF 239.- (19.12.2026)
+- Price ca. CHF 253.- (CHF 234.- without VAT, 19.12.2026)
 - Internet connection: LTE (Nano SIM), Ethernet or Wi-Fi (2.4 GHz)
 - LoRa: 8 channels, EU868, chip SX1302
 - Firmware: WisGateOS 2
@@ -75,8 +75,8 @@ There is also a version with [internal LTE antennas](rakwireless-rak7268cv2.md).
 - [Installation Guide](https://docs.rakwireless.com/product-categories/wisgate/rak7268v2/installation-guide/)
 
 ## Ordering Info
-- Part Number: RAK7268CV2, EU868, version with external LTE antennas
-- [Ordering Link](https://exp-tech.de/en/products/wisgate-edge-lite-2-lte-with-external-antenna-12vdc)
+- Part Number: 715170 (RAK7268CV2 with external LTE antennas, EU868)
+- [Ordering Link](https://shopofthings.ch/shop/typ/gateway/rak7268-wisgate-edge-lite-2-externe-lte-antennen/)
 
 ## Adding the Gateway to TTN
 See [Gateway onboarding](onboarding.md).
