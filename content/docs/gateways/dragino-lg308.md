@@ -53,14 +53,5 @@ The LG308 is an indoor LoRaWAN gateway with two Ethernet ports and Wi-Fi. LTE is
 - Part Number: LG308-868
 - [Ordering Link](https://industry-electronics.com/dragino/lg308-868-gateway-lora-indoor-lieske_1020920.htm) (business customers only, not in stock on 19.12.2026)
 
-## Access
-
-| Connection | Address | PC settings |
-|---|---|---|
-| Wi-Fi `dragino-xxxxxx`, password `dragino+dragino` | `http://10.130.1.1` | automatic (DHCP) |
-| Ethernet cable to the **LAN** port | `http://172.31.255.254:8000` | IP `172.31.255.253`, mask `255.255.255.252` |
-
-- Default login: user `root`, password `dragino`
-
 ## Adding the Gateway to TTN
 See [Gateway onboarding](onboarding.md).

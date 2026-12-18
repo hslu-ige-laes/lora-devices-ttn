@@ -74,15 +74,5 @@ The RAK7268CV2 is an indoor LoRaWAN gateway with LTE, Ethernet and Wi-Fi. The `C
 - Part Number: RAK7268CV2, EU868
 - [Ordering Link](https://www.bastelgarage.ch/wisgate-edge-lite-2-v2-lte-lorawan-multi-channel-gateway-1-3040)
 
-## Access
-
-| Connection | Address | PC settings |
-|---|---|---|
-| Wi-Fi `RAK7268CV2_XXXX`, no password | `https://192.168.230.1` | automatic (DHCP) |
-| Ethernet cable, `ETH` set to LAN | `https://192.168.230.1` | IP `192.168.230.142`, mask `255.255.255.0` |
-| Ethernet cable, `ETH` set to WAN (default) | `169.254.X.X`, from the last 4 digits of the MAC address,<br>e.g. `0F:01` = `169.254.15.1` | IP in the same range, e.g. `169.254.15.100` |
-
-- User `root`. The password is set at the first login (min. 12 characters, with letter, number and special character)
-
 ## Adding the Gateway to TTN
 See [Gateway onboarding](onboarding.md).

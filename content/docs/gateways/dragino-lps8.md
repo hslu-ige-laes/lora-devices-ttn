@@ -54,14 +54,5 @@ While booting, SYS blinks blue for several seconds, then red and blue are on tog
 - Part Number: LPS8-868
 - Replacement: [LPS8N](dragino-lps8n.md)
 
-## Access
-
-| Connection | Address | PC settings |
-|---|---|---|
-| Wi-Fi `dragino-xxxxxx`, password `dragino+dragino` | `http://10.130.1.1` | automatic (DHCP) |
-| Ethernet cable to the Ethernet port | `http://172.31.255.254:8000` | IP `172.31.255.253`, mask `255.255.255.252` |
-
-- Default login: user `root`, password `dragino`
-
 ## Adding the Gateway to TTN
 See [Gateway onboarding](onboarding.md).

@@ -71,15 +71,5 @@ The RAK7268C is an indoor LoRaWAN gateway with LTE, Ethernet and Wi-Fi. The `C` 
 - Part Number: RAK7268C, EU868
 - Replacement: [RAK7268CV2](rakwireless-rak7268cv2.md)
 
-## Access
-
-| Connection | Address | PC settings |
-|---|---|---|
-| Wi-Fi `RAK7268_XXXX`, no password | `https://192.168.230.1` | automatic (DHCP) |
-| Ethernet cable, `ETH` set to LAN | `https://192.168.230.1` | IP `192.168.230.142`, mask `255.255.255.0` |
-| Ethernet cable, `ETH` set to WAN (default) | `169.254.X.X`, from the last 4 digits of the MAC address,<br>e.g. `0F:01` = `169.254.15.1` | IP in the same range, e.g. `169.254.15.100` |
-
-- Default login: user `root`, password `root`
-
 ## Adding the Gateway to TTN
 See [Gateway onboarding](onboarding.md).

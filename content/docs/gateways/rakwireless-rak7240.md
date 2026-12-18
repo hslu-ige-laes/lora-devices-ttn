@@ -67,15 +67,5 @@ The RAK7240 is an outdoor LoRaWAN gateway with Ethernet (PoE), Wi-Fi and GPS. LT
 - Part Number: RAK7240, EU868
 - Replacement: RAK7240CV2, [Ordering Link](https://www.bastelgarage.ch/wisgate-edge-prime-rak7240cv2-8-kanal-lora-lte-outdoor-gateway) (order the LoRa antenna separately)
 
-## Access
-
-| Connection | Address | PC settings |
-|---|---|---|
-| Wi-Fi `RAK7240_XXXX`, no password | `https://192.168.230.1` | automatic (DHCP) |
-| Ethernet cable to the LAN port of the PoE injector, `ETH` set to LAN | `https://192.168.230.1` | IP `192.168.230.142`, mask `255.255.255.0` |
-| Ethernet cable to the LAN port of the PoE injector, `ETH` set to WAN (default) | `169.254.X.X`, from the last 4 digits of the MAC address,<br>e.g. `0F:01` = `169.254.15.1` | IP in the same range, e.g. `169.254.15.100` |
-
-- Default login: user `root`, password `root`
-
 ## Adding the Gateway to TTN
 See [Gateway onboarding](onboarding.md).

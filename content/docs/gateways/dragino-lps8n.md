@@ -60,14 +60,5 @@ The LPS8N is an indoor LoRaWAN gateway with Ethernet and Wi-Fi. It is the succes
 - Part Number: LPS8N-868
 - [Ordering Link](https://www.bastelgarage.ch/lps8n-indoor-multichannel-lorawan-gateway-1-2362)
 
-## Access
-
-| Connection | Address | PC settings |
-|---|---|---|
-| Wi-Fi `dragino-xxxxxx`, password `dragino+dragino` | `http://10.130.1.1` | automatic (DHCP) |
-| Ethernet cable to the Ethernet port | `http://172.31.255.254:8000` | IP `172.31.255.253`, mask `255.255.255.252` |
-
-- Default login: user `root`, password `dragino`
-
 ## Adding the Gateway to TTN
 See [Gateway onboarding](onboarding.md).
