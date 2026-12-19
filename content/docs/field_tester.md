@@ -49,7 +49,7 @@ In some cases it is possible to place devices in buildings and have the next gat
 
 ## Key Parameters
 
-Understanding **RSSI** (Received Signal Strength Indicator) and **SNR** (Signal-to-Noise Ratio) is crucial for evaluating LoRaWAN radio links. Use the tables below to quickly assess the signal quality at your test points.
+Understanding **RSSI** (Received Signal Strength Indicator) and **SNR** (Signal-to-Noise Ratio) is crucial for evaluating LoRaWAN radio links. The **ESP** (Effective Signal Power) combines both into one value. Use the tables below to quickly assess the signal quality at your test points.
 
 ### RSSI
 RSSI measures the strength of the received signal in decibels relative to 1 milliwatt (dBm).
@@ -81,9 +81,31 @@ The SNR values in the LoRaWAN can range from around -20 dB to +14 dB.
 
 * Limit depends on DR/SF: -7.5dB (SF7) to -20dB (SF12)
 
+### ESP (Effective Signal Power)
+
+With a negative SNR the signal is below the noise, and the RSSI measures mostly the noise. The RSSI then looks better than the link really is. The ESP corrects the RSSI by the SNR and gives the power of the signal itself in dBm:
+
+```
+ESP = RSSI + SNR - 10 * log10(1 + 10^(SNR / 10))
+```
+
+- With a positive SNR the ESP is almost the RSSI.
+- With a negative SNR the ESP is about RSSI + SNR. Example: RSSI -106 dBm and SNR -10 dB give an ESP of -116.4 dBm, about 10 dB weaker than the RSSI suggests.
+
+| ESP (dBm)      | Label      | Meaning                                         |
+|----------------|------------|-------------------------------------------------|
+| > -100         | Excellent  | Very strong signal                              |
+| -100 to -110   | Good       | Strong signal                                   |
+| -110 to -115   | Fair       | Usable                                          |
+| -115 to -120   | Bad        | Tight, only works at high SF                    |
+| < -120         | Limit      | Unreliable; add gateway/move device             |
+
+The sensitivity of the receiver is about -123 dBm at SF7 and -137 dBm at SF12 (125 kHz), so the limits leave some reserve. Single uplinks vary a lot: judge the ESP over several uplinks, e.g. the median of a day.
+The MonitoringDB stores the ESP of every uplink (`esp_dBm_abs`, best gateway; for the field tester per gateway) and its nightly data checks warn below -115 dBm and fail below -120 dBm (median of the day).
+
 **How to use:**  
 
-- Compare your measured RSSI and SNR values to the tables above.
+- Compare your measured RSSI and SNR values (or simply the ESP) to the tables above.
 - Both parameters should be at least in the **Fair** range for reliable operation; **Good** or **Excellent** is ideal.
 - If you see **Bad** or **Limit** readings, adjust device placement, increase SF, or consider more gateways.
 
